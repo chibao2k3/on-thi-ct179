@@ -1,0 +1,4226 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#2563eb" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Ôn Thi Trắc Nghiệm CT179 — Quản Trị Hệ Thống</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --primary-soft: #eff6ff;
+      --primary-hover: #1d4ed8;
+      --slide: #7c3aed;
+      --slide-soft: #f5f3ff;
+      --success: #16a34a;
+      --success-soft: #f0fdf4;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --warn: #d97706;
+      --warn-soft: #fffbeb;
+      --code-bg: #0f172a;
+      --code-text: #e2e8f0;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 4px 14px rgba(15, 23, 42, 0.04);
+      --radius: 12px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --border: #293548;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-soft: rgba(59, 130, 246, 0.14);
+      --primary-hover: #60a5fa;
+      --slide: #a78bfa;
+      --slide-soft: rgba(167, 139, 250, 0.14);
+      --success: #22c55e;
+      --success-soft: rgba(34, 197, 94, 0.14);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.14);
+      --warn: #f59e0b;
+      --warn-soft: rgba(245, 158, 11, 0.14);
+      --code-bg: #020617;
+      --code-text: #e2e8f0;
+      --shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .topbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 4px 9px;
+      border-radius: 7px;
+      letter-spacing: 0.3px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .brand small {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .seg {
+      display: inline-flex;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px;
+      flex-wrap: wrap;
+    }
+
+    .seg button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .seg button.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+
+    .source-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 8px 12px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .source-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .src-tab {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.15s;
+    }
+
+    .src-tab:hover { border-color: var(--primary); color: var(--text); }
+    .src-tab.active[data-src="all"] {
+      background: var(--text);
+      color: var(--surface);
+      border-color: var(--text);
+    }
+    .src-tab.active[data-src="thi-thu"] {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .src-tab.active[data-src="slide"] {
+      background: var(--slide-soft);
+      color: var(--slide);
+      border-color: var(--slide);
+    }
+
+    .src-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .src-dot.thi-thu { background: var(--primary); }
+    .src-dot.slide { background: var(--slide); }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: 0.15s;
+    }
+
+    .btn:hover { border-color: var(--primary); color: var(--primary); }
+    .btn.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .btn.primary:hover { background: var(--primary-hover); color: #fff; }
+    .btn.danger { color: var(--danger); }
+    .btn.danger:hover { border-color: var(--danger); background: var(--danger-soft); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .timer-pill {
+      font-variant-numeric: tabular-nums;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .timer-pill.low { color: var(--danger); border-color: var(--danger); background: var(--danger-soft); }
+
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .progress-bar {
+      flex: 1;
+      height: 7px;
+      background: var(--border);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width 0.25s ease;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr 270px;
+      gap: 14px;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px 20px;
+    }
+
+    .card + .card { margin-top: 12px; }
+
+    .q-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .q-num {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 2px 9px;
+      border-radius: 6px;
+    }
+
+    .source-badge {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .source-badge.thi-thu {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid rgba(37, 99, 235, 0.25);
+    }
+
+    .source-badge.slide {
+      background: var(--slide-soft);
+      color: var(--slide);
+      border: 1px solid rgba(124, 58, 237, 0.25);
+    }
+
+    .q-status {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .flag-btn {
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .flag-btn.flagged {
+      border-color: var(--warn);
+      color: var(--warn);
+      background: var(--warn-soft);
+    }
+
+    .q-prompt {
+      font-size: 15.5px;
+      font-weight: 600;
+      margin: 0 0 12px;
+      white-space: pre-line;
+    }
+
+    .q-code {
+      background: var(--code-bg);
+      color: var(--code-text);
+      font-family: "Cascadia Code", Consolas, "Courier New", monospace;
+      font-size: 12.5px;
+      line-height: 1.45;
+      padding: 11px 13px;
+      border-radius: 8px;
+      overflow-x: auto;
+      margin: 0 0 14px;
+      white-space: pre;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .opt {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      background: var(--surface);
+      cursor: pointer;
+      text-align: left;
+      color: var(--text);
+      font-size: 14.5px;
+      transition: 0.12s;
+      width: 100%;
+    }
+
+    .opt:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .opt.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .opt.correct {
+      border-color: var(--success);
+      background: var(--success-soft);
+    }
+
+    .opt.wrong {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+    }
+
+    .opt-key {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12.5px;
+      font-weight: 700;
+      background: var(--surface-2);
+      color: var(--muted);
+      margin-top: 1px;
+    }
+
+    .opt.selected .opt-key {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .opt.correct .opt-key {
+      background: var(--success);
+      border-color: var(--success);
+      color: #fff;
+    }
+    .opt.wrong .opt-key {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #fff;
+    }
+
+    .opt-text {
+      white-space: pre-line;
+      word-break: break-word;
+    }
+
+    .explain {
+      margin-top: 12px;
+      padding: 11px 13px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      line-height: 1.6;
+      border-left: 3px solid var(--primary);
+      background: var(--surface-2);
+      color: var(--text);
+      white-space: pre-line;
+    }
+    .explain.ok { border-left-color: var(--success); }
+    .explain.bad { border-left-color: var(--danger); }
+
+    .q-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      gap: 8px;
+    }
+
+    .side {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 14px;
+      position: sticky;
+      top: 14px;
+    }
+
+    .side-title {
+      font-size: 13px;
+      font-weight: 700;
+      margin: 0 0 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .nav-scroll {
+      max-height: 360px;
+      overflow-y: auto;
+      padding-right: 3px;
+    }
+
+    .nav-group-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      margin: 8px 0 5px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .nav-group-label:first-child { margin-top: 0; }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
+    }
+
+    .nav-item {
+      height: 30px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      position: relative;
+      padding: 0;
+    }
+
+    .nav-item:hover { border-color: var(--primary); }
+    .nav-item.current { outline: 2px solid var(--primary); outline-offset: 1px; }
+    .nav-item.answered { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
+    .nav-item.correct { background: var(--success-soft); border-color: var(--success); color: var(--success); }
+    .nav-item.wrong { background: var(--danger-soft); border-color: var(--danger); color: var(--danger); }
+
+    .nav-item.src-thi-thu { box-shadow: inset 0 -2px 0 var(--primary); }
+    .nav-item.src-slide { box-shadow: inset 0 -2px 0 var(--slide); }
+
+    .nav-item.flagged::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      right: 2px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--warn);
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      margin-right: 3px;
+      vertical-align: middle;
+    }
+
+    .side-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .kbd-hint {
+      margin-top: 10px;
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .result-banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 16px 20px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .score-big {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .hidden { display: none !important; }
+
+    .mobile-bar { display: none; }
+    .side-close { display: none; }
+    .side-backdrop { display: none; }
+
+    @media (max-width: 860px) {
+      .app {
+        padding: 10px 10px calc(74px + env(safe-area-inset-bottom, 0px));
+      }
+
+      .topbar {
+        padding: 10px 12px;
+        gap: 8px;
+      }
+
+      .brand h1 { font-size: 14.5px; }
+      .brand small { font-size: 11.5px; }
+
+      .controls {
+        width: 100%;
+        gap: 6px;
+      }
+
+      .seg button, .btn {
+        font-size: 12px;
+        padding: 6px 9px;
+        min-height: 34px;
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      .source-bar {
+        padding: 8px 10px;
+      }
+
+      .source-tabs {
+        width: 100%;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-bottom: 2px;
+      }
+      .source-tabs::-webkit-scrollbar { display: none; }
+      .src-tab { flex-shrink: 0; font-size: 12px; }
+      #sourceHint { display: none; }
+
+      .card {
+        padding: 14px 13px;
+        border-radius: 10px;
+      }
+
+      .source-badge {
+        max-width: 100%;
+        word-break: break-word;
+        font-size: 11px;
+      }
+
+      .q-prompt { font-size: 15px; }
+
+      .q-code {
+        font-size: 11.5px;
+        padding: 9px 10px;
+        max-width: 100%;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .opt {
+        padding: 11px 10px;
+        min-height: 46px;
+        font-size: 14px;
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      .flag-btn, .nav-item {
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      .kbd-hint { display: none; }
+
+      /* Mobile bottom drawer for question navigator */
+      .side {
+        display: none;
+        position: fixed;
+        left: 10px;
+        right: 10px;
+        bottom: calc(66px + env(safe-area-inset-bottom, 0px));
+        top: auto;
+        max-height: 68vh;
+        z-index: 40;
+        overflow-y: auto;
+      }
+      .side.open { display: block; }
+      .side-close { display: inline-flex; }
+      .side-backdrop.open {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 23, 42, 0.45);
+        z-index: 35;
+      }
+
+      .mobile-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 30;
+        background: var(--surface);
+        border-top: 1px solid var(--border);
+        padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px));
+        box-shadow: 0 -2px 10px rgba(15, 23, 42, 0.08);
+      }
+
+      .mobile-bar .btn {
+        min-height: 40px;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-badge">CT179</span>
+        <div>
+          <h1>Ôn Thi Trắc Nghiệm — Quản Trị Hệ Thống</h1>
+          <small id="subtitle">172 câu hỏi từ 2 bộ tài liệu ôn thi</small>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="seg" title="Chế độ làm bài">
+          <button id="modePractice" class="active" type="button">Ôn tập</button>
+          <button id="modeExam" type="button">Thi thử</button>
+        </div>
+        <div class="seg" title="Cách hiển thị">
+          <button id="viewSingle" class="active" type="button">Từng câu</button>
+          <button id="viewAll" type="button">Tất cả</button>
+        </div>
+        <span id="timerPill" class="timer-pill hidden">45:00</span>
+        <button id="btnShuffle" class="btn" type="button" title="Trộn câu hỏi &amp; đáp án">Trộn đề</button>
+        <button id="btnTheme" class="btn" type="button" title="Đổi giao diện Sáng/Tối">Sáng/Tối</button>
+        <button id="btnReset" class="btn danger" type="button">Làm lại</button>
+      </div>
+    </header>
+
+    <div class="source-bar">
+      <div class="source-tabs" role="tablist" aria-label="Chọn nguồn câu hỏi">
+        <button class="src-tab active" data-src="all" type="button">
+          Tất cả (172)
+        </button>
+        <button class="src-tab" data-src="thi-thu" type="button">
+          <span class="src-dot thi-thu"></span>Thi-Thu-CT179.docx (50)
+        </button>
+        <button class="src-tab" data-src="slide" type="button">
+          <span class="src-dot slide"></span>bo_cau_hoi_on_thi_qtht_dap_an_do.docx (122)
+        </button>
+      </div>
+      <span id="sourceHint" style="font-size:12px;color:var(--muted)">Mỗi câu đều gắn nhãn tên file nguồn</span>
+    </div>
+
+    <div class="progress-wrap">
+      <span id="progressText">Đã làm: 0/172</span>
+      <div class="progress-bar"><div id="progressFill" class="progress-fill"></div></div>
+      <span id="scoreLive">Đúng: 0</span>
+    </div>
+
+    <div id="resultBanner" class="result-banner hidden">
+      <div>
+        <div class="score-big" id="resultScore">0 / 172 (0.0 điểm)</div>
+        <div id="resultDetail" style="font-size:13px;color:var(--muted)"></div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button id="btnFilterWrong" class="btn" type="button">Chỉ xem câu sai</button>
+        <button id="btnRetryWrong" class="btn primary" type="button">Làm lại câu sai</button>
+      </div>
+    </div>
+
+    <div class="layout">
+      <main id="questionArea"></main>
+
+      <aside id="sidePanel" class="side">
+        <div class="side-title">
+          <span>Bảng câu hỏi</span>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span id="flagCount" style="font-size:11.5px;color:var(--muted)">0 cờ</span>
+            <button id="btnCloseSide" class="btn side-close" type="button" style="padding:3px 8px;min-height:26px">Đóng</button>
+          </div>
+        </div>
+        <div id="navScroll" class="nav-scroll"></div>
+        <div class="legend">
+          <span><i class="dot" style="background:var(--primary)"></i>Thi-Thu</span>
+          <span><i class="dot" style="background:var(--slide)"></i>Bộ slide</span>
+          <span><i class="dot" style="background:var(--success)"></i>Đúng</span>
+          <span><i class="dot" style="background:var(--danger)"></i>Sai</span>
+          <span><i class="dot" style="background:var(--warn)"></i>Cờ</span>
+        </div>
+        <div class="side-actions">
+          <button id="btnSubmit" class="btn primary" type="button" style="justify-content:center">Nộp bài &amp; Chấm điểm</button>
+        </div>
+        <div class="kbd-hint">
+          Phím tắt (Từng câu): <b>1–4</b> / <b>A–D</b> chọn · <b>← →</b> chuyển câu · <b>F</b> đặt cờ
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <div id="sideBackdrop" class="side-backdrop"></div>
+  <nav class="mobile-bar" aria-label="Điều hướng nhanh trên điện thoại">
+    <button id="mPrev" class="btn" type="button">← Trước</button>
+    <button id="mGrid" class="btn" type="button" style="flex:1">Bảng câu</button>
+    <button id="mNext" class="btn" type="button">Tiếp →</button>
+    <button id="mSubmit" class="btn primary" type="button">Nộp bài</button>
+  </nav>
+
+  <script>
+    const RAW_QUESTIONS = [
+  {
+    "id": "tt-1",
+    "origId": 1,
+    "source": "thi-thu",
+    "sourceFile": "Thi-Thu-CT179.docx",
+    "q": "Tập tin nào sau đây liệt kê các hệ thống tập tin sẽ được gắp kết (mount) tự động vào hệ thống tập tin root khi khởi động máy tính Linux/CentOS?",
+    "opts": [
+      "/dev/inittab",
+      "/etc/fstab",
+      "/etc/inittab",
+      "/dev/fstab"
+    ],
+    "ans": 1,
+    "exp": "Tập tin /etc/fstab (File Systems Table) chứa danh sách các phân vùng/hệ thống tập tin và điểm gắn kết (mount point) để hệ thống tự động mount khi khởi động.\n• /etc/inittab: cấu hình runlevel mặc định và tiến trình init (CentOS 6 trở về trước).\n• /dev/inittab và /dev/fstab: không tồn tại (/dev chứa file thiết bị, cấu hình nằm trong /etc)."
+  },
+  {
+    "id": "tt-2",
+    "origId": 2,
+    "source": "thi-thu",
+    "sourceFile": "Thi-Thu-CT179.docx",
+    "q": "Với nội dung tập tin /etc/group như sau thì phát biểu nào sau đây là SAI?",
+    "opts": [
+      "Nhóm người dùng tmtuan chứa người dùng tmtuan",
+      "Nhóm người dùng tmtuan chứa người dùng tuanthai",
+      "Người dùng tmtuan và tuanthai thuộc nhóm wheel",
+      "Mã số nhóm (GID) của nhóm tuanthai là 501"
+    ],
+    "ans": 1,
+    "exp": "Đề yêu cầu tìm phát biểu SAI. Cấu trúc mỗi dòng trong /etc/group là: tên_nhóm:mật_khẩu:GID:thành_viên_phụ\n• Câu B SAI (đáp án cần chọn): Dòng 'tmtuan:x:500:' có danh sách thành viên phụ trống, và người dùng tuanthai thuộc nhóm chính là tuanthai (501) chứ không thuộc nhóm tmtuan.\n• Câu A ĐÚNG: Mặc định khi tạo user tmtuan trên Linux, hệ thống tự tạo nhóm chính cùng tên là tmtuan (GID 500), nên nhóm tmtuan chứa thành viên chính tmtuan (thành viên chính không cần ghi ở cột cuối /etc/group).\n• Câu C ĐÚNG: Dòng 'wheel:x:10:tmtuan,tuanthai' liệt kê cả hai user này là thành viên phụ của nhóm wheel.\n• Câu D ĐÚNG: Cột thứ 3 của dòng 'tuanthai:x:501:' chính là mã số nhóm (GID) = 501.",
+    "code": "wheel:x:10:tmtuan,tuanthai\ntmtuan:x:500:\ntuanthai:x:501:\nHaiAn:x:502:"
+  },
+  {
+    "id": "tt-3",
+    "origId": 3,
+    "source": "thi-thu",
+    "sourceFile": "Thi-Thu-CT179.docx",
+    "q": "Với nội dung của tập tin /etc/shadow như sau, mật khẩu của các tmtuan và tuanthai được băm (hash) bởi giải thuật nào?",
+    "opts": [
+      "SHA-512 và MD5",
+      "SHA-512",
+      "SHA-512 và RSA",
+      "MD5"
+    ],
+    "ans": 0,
+    "exp": "Trong /etc/shadow, trường thứ 2 chứa chuỗi mật khẩu băm có dạng $id$salt$hash, trong đó ký hiệu id cho biết thuật toán băm:\n• $1$ = MD5 (tuanthai:$1$...)\n• $5$ = SHA-256\n• $6$ = SHA-512 (tmtuan:$6$...)\n• Còn '!!' ở dòng tcpdump nghĩa là tài khoản bị khóa, không có mật khẩu. RSA là mã hóa bất đối xứng, không dùng để băm mật khẩu trong /etc/shadow.",
+    "code": "tcpdump:!!:16038::::::\ntmtuan:$6$iJqm.FIC$t2YE/2hqZr87sqt3iSodfMB50hjJSBghm5tjJXYhwXRzGFM30EsK10Abyy.2ThYxR8GDFM9C08XM66bZEa70A.:18019:0:99999:7:::\ntuanthai:$1$k3QupDI0$IIFv9zPC8dvptYLohaPfr0:18019:0:99999:7:::"
+  },
+  {
+    "id": "tt-4",
+    "origId": 4,
+    "source": "thi-thu",
+    "sourceFile": "Thi-Thu-CT179.docx",
+    "q": "Công nghệ nào có những ưu điểm sau: tăng hiệu suất sử dụng tài nguyên máy tính, giảm chi phí quản lý phần cứng và phần mềm, cung cấp môi trường an toàn cho việc thử nghiệm các ứng dụng không tin cậy.",
+    "opts": [
+      "Trung tâm dữ liệu (data center)",
+      "Ảo hóa (virtualization)",
+      "Hệ điều hành Linux",
+      "Tính toán lưới (grid computing)"
+    ],
+    "ans": 1,
+    "exp": "Đây là 3 lợi ích cốt lõi của công nghệ ảo hóa (virtualization): hợp nhất nhiều máy ảo lên 1 máy chủ vật lý (tăng hiệu suất phần cứng), giảm chi phí quản lý/bảo trì, và cô lập môi trường (sandbox) để thử nghiệm phần mềm không tin cậy mà không ảnh hưởng máy thật."
+  },
+  {
+    "id": "tt-5",
+    "origId": 5,
+    "source": "thi-thu",
+    "sourceFile": "Thi-Thu-CT179.docx",
+    "q": "Loại cáp nào được sử dụng trong chuẩn mạng 10Base-T",
+    "opts": [
+      "Cáp quang (fiber-optic cable)",
+      "Cáp xoắn đôi (twisted-pair cable)",
+      "Cáp đồng trục (coaxial cable)",
+      "Chuẩn 10Base-T không sử dụng cáp"
+    ],
+    "ans": 1,
+    "exp": "Chuẩn Ethernet 10Base-T: 10 = tốc độ 10 Mbps, Base = truyền băng tần cơ sở (Baseband), T = Twisted-pair (cáp xoắn đôi, thường dùng đầu nối RJ-45).\n• Cáp đồng trục là 10Base-2 / 10Base-5; cáp quang là 10Base-F / 100Base-FX."
+  },
+  {
+    "id": "tt-6",
+    "origId": 6,
+    "source": "thi-thu",
+    "sourceFile": "Thi-Thu-CT179.docx",
+    "q": "Lệnh nào sau đây hiển thị thông tin về tài khoản người dùng tmtuan",
+    "opts": [
+      "chage -l tmtuan",
+      "usermod -e tmtuan",
+      "chmod -e tmtuan",
+      "chown -l tmtuan"
+    ],
+    "ans": 0,
+    "exp": "Lệnh 'chage -l tmtuan' (list) hiển thị thông tin chi tiết về tài khoản & tuổi mật khẩu của người dùng tmtuan (ngày đổi gần nhất, ngày hết hạn, số ngày tối thiểu/tối đa...).\n• usermod -e: đặt ngày hết hạn cho tài khoản (chứ không hiển thị thông tin).\n• chmod / chown: đổi quyền và đổi chủ sở hữu tập tin/thư mục."
+  },
+  {
+    "id": "tt-7",
+    "origId": 7,
+    "source": "thi-thu",
+    "sourceFile": "Thi-Thu-CT179.docx",
+    "q": "Với kết quả của lệnh crontab -l như sau, phát biểu nào sau đây là ĐÚNG?",
+    "opts": [
+      "Thư mục /data sẽ tạo mới vào 00:00 giờ chủ nhật hằng tuần",
+      "Thư mục /data sẽ được xóa ngày thứ hai hằng tuần",
+      "Công cụ nano sẽ được cập nhật vào lúc 8:30 ngày 15 và 30 hàng tháng",
+      "Công cụ nano được gở bỏ vào tháng 1 hằng năm"
+    ],
+    "ans": 1,
+    "exp": "Đề yêu cầu tìm phát biểu ĐÚNG. Cấu trúc dòng crontab hệ thống: phút giờ ngày tháng thứ user (lệnh)\n• Dòng 2: '0 0 * * 1 root (rm -r /data; mkdir /data)' → chạy lúc 00:00 vào thứ Hai (thứ = 1, Chủ nhật là 0 hoặc 7) hằng tuần → B ĐÚNG (A sai vì nói Chủ nhật).\n• Dòng 1: '30 8 15,30 1 *' → chạy lúc 8:30 ngày 15 và 30 chỉ trong tháng 1 (tháng = 1, không phải hàng tháng '*') và là lệnh 'yum update' (cập nhật, không phải gỡ bỏ) → C và D đều sai.",
+    "code": "30 8 15,30 1 * root (yum update nano)\n0 0 * * 1 root (rm -r /data; mkdir /data)"
+  },
+  {
+    "id": "tt-8",
+    "origId": 8,
+    "source": "thi-thu",
+    "sourceFile": "Thi-Thu-CT179.docx",
+    "q": "Phát biểu nào sau đây là ĐÚNG về các tiến trình daemon?",
+    "opts": [
+      "Là các tiến trình có tên kết thúc bằng ký tự d",
+      "Là các tiến trình đặc biệt của hệ thống dùng để quản lý các tiến trình khác",
+      "Là các tiến trình con đã chết/kết thúc thực thi trước tiến trình cha",
+      "Là các tiến trình chạy nền, thường có tên kết thúc bằng ký tự d"
+    ],
+    "ans": 3,
+    "exp": "Daemon là các tiến trình chạy ngầm (background), không gắn với terminal tương tác của người dùng để phục vụ các dịch vụ hệ thống (ví dụ: sshd, httpd, crond). Theo quy ước, tên daemon thường (không phải bắt buộc 100%) kết thúc bằng ký tự 'd'.\n• Câu A thiếu ý 'chạy nền' và quá tuyệt đối.\n• Câu C mô tả tiến trình zombie (defunct), không phải daemon."
+  },
+  {
+    "id": "tt-9",
+    "origId": 9,
+    "source": "thi-thu",
+    "sourceFile": "Thi-Thu-CT179.docx",
+    "q": "Giải pháp nào nên được sử dụng để cấu hình mạng cho một số lượng lớn máy tính?",
+    "opts": [
+      "Cấu hình tĩnh (static/manual configuration)",
+      "NAT (Network Address Translation)",
+      "Web proxy",
+      "DHCP (Dynamic Host Configuration Protocol)"
+    ],
+    "ans": 3,
+    "exp": "DHCP (Dynamic Host Configuration Protocol) tự động cấp phát địa chỉ IP, subnet mask, default gateway, DNS cho hàng loạt máy tính, giúp tránh cấu hình thủ công tốn công và dễ trùng IP.\n• Static: chỉ phù hợp mạng nhỏ hoặc máy chủ cần IP cố định.\n• NAT: ánh xạ IP nội bộ sang IP công cộng; Web proxy: trung gian truy cập web."
+  },
+  {
+    "id": "tt-10",
+    "origId": 10,
+    "source": "thi-thu",
+    "sourceFile": "Thi-Thu-CT179.docx",
+    "q": "Phát biểu nào về dịch vụ tên miền DNS (domain name system) là SAI?",
+    "opts": [
+      "Dịch vụ DNS hoạt động ở cổng 53",
+      "Một máy chủ DNS chỉ có thể phân giải một tên miền",
+      "Dịch vụ DNS phân giải địa chỉ IP sang tên miền",
+      "Dịch vụ DNS phân giải tên miền sang địa chỉ IP"
+    ],
+    "ans": 1,
+    "exp": "Đề yêu cầu tìm phát biểu SAI về DNS:\n• Câu B SAI (đáp án cần chọn): Một máy chủ DNS có thể quản lý nhiều zone và phân giải rất nhiều tên miền khác nhau, không bị giới hạn chỉ 1 tên miền.\n• Các câu A, C, D đều ĐÚNG: DNS hoạt động mặc định ở cổng 53 (UDP/TCP), phân giải xuôi (tên miền → IP) lẫn ngược (IP → tên miền qua PTR)."
+  },
+  {
+    "id": "tt-11",
+    "origId": 11,
+    "source": "thi-thu",
+    "sourceFile": "Thi-Thu-CT179.docx",
+    "q": "Dịch vụ nào cho phép quản trị máy chủ từ xa",
+    "opts": [
+      "TCP/IP",
+      "Remote management",
+      "SSH",
+      "HTTPS"
+    ],
+    "ans": 2,
+    "exp": "SSH (Secure Shell, cổng mặc định 22) cho phép đăng nhập dòng lệnh và quản trị máy chủ từ xa qua kênh truyền được mã hóa an toàn.\n• TCP/IP là bộ giao thức mạng; HTTPS (cổng 443) dùng cho web bảo mật."
+  },
+  {
+    "id": "tt-12",
+    "origId": 12,
+    "source": "thi-thu",
+    "sourceFile": "Thi-Thu-CT179.docx",
+    "q": "Chuẩn nào sau đây KHÔNG phải là một chuẩn giao tiếp đĩa cứng (disk interface)",
+    "opts": [
+      "USB",
+      "SCSI",
+      "ZFS",
+      "IDE"
+    ],
+    "ans": 2,
+    "exp": "Đề hỏi chuẩn nào KHÔNG phải chuẩn giao tiếp đĩa cứng (disk interface):\n• ZFS (Zettabyte File System) là hệ thống tập tin và trình quản lý volume, không phải chuẩn kết nối phần cứng đĩa.\n• USB, SCSI, IDE (ATA/PATA) đều là các chuẩn giao tiếp phần cứng để kết nối ổ đĩa."
+  },
+  {
+    "id": "tt-13",
+    "origId": 13,
+    "source": "thi-thu",
+    "sourceFile": "Thi-Thu-CT179.docx",
+    "q": "Một máy tính được cấu hình địa chỉ IP: 172.30.119.100/16. Phát biểu nào sau đây là SAI?",
+    "opts": [
+      "Địa chỉ IP của máy là 172.30.119.100",
+      "Địa chỉ mạng của máy là 172.30.0.0",
+      "Mặt nạ mạng (subnet mask) của máy là 255.255.255.0",
+      "Địa chỉ broadcast của máy là 172.30.255.255"
+    ],
+    "ans": 2,
+    "exp": "Đề yêu cầu tìm phát biểu SAI cho IP 172.30.119.100/16:\n• Prefix /16 nghĩa là 16 bit đầu là phần mạng (2 octet đầu: 172.30) → Mặt nạ mạng là 255.255.0.0.\n• Do đó C nói subnet mask là 255.255.255.0 (/24) là SAI (đáp án cần chọn).\n• Các câu A, B, D đều ĐÚNG: IP máy là 172.30.119.100; địa chỉ mạng (16 bit host = 0) là 172.30.0.0; địa chỉ broadcast (16 bit host = 1) là 172.30.255.255."
+  },
+  {
+    "id": "tt-14",
+    "origId": 14,
+    "source": "thi-thu",
+    "sourceFile": "Thi-Thu-CT179.docx",
+    "q": "Chuẩn mạng nào sau đây KHÔNG phải chuẩn mạng không dây (wireless network)?",
+    "opts": [
+      "WiMax",
+      "Wi-Fi",
+      "Bluetooth",
+      "Ethernet"
+    ],
+    "ans": 3,
+    "exp": "Đề hỏi chuẩn KHÔNG phải mạng không dây:\n• Ethernet (IEEE 802.3) là chuẩn mạng LAN có dây (dùng cáp xoắn đôi/cáp quang).\n• WiMax (802.16), Wi-Fi (802.11), Bluetooth (802.15.1) đều là chuẩn mạng không dây."
+  },
+  {
+    "id": "tt-15",
+    "origId": 15,
+    "source": "thi-thu",
+    "sourceFile": "Thi-Thu-CT179.docx",
+    "q": "Thuộc tính nào của tiến trình được sử dụng trong hầu hết các kiểm tra điều khiển truy cập?",
+    "opts": [
+      "Niceness",
+      "Real User ID (RUID)",
+      "Effective User ID (EUID)",
+      "Saved User ID (SUID)"
+    ],
+    "ans": 2,
+    "exp": "Mỗi tiến trình có các định danh người dùng: RUID (người dùng thực sự tạo tiến trình), EUID (Effective User ID), SUID (Saved User ID).\n• Nhân Linux kiểm tra EUID trong hầu hết các thao tác kiểm soát quyền truy cập tập tin/tài nguyên (ví dụ khi chạy lệnh có bit SetUID như passwd, EUID tạm thời là 0 = root)."
+  },
+  {
+    "id": "tt-16",
+    "origId": 16,
+    "source": "thi-thu",
+    "sourceFile": "Thi-Thu-CT179.docx",
+    "q": "Phát biểu nào sau đây là ĐÚNG về lệnh fdisk?",
+    "opts": [
+      "Nó được dùng để xóa nhanh chóng tất cả các tập tin lưu trữ trên đĩa cứng",
+      "Nó được sử dụng để xây dựng một hệ thống tập tin trên một thiết bị, thường là một phân khu đĩa cứng",
+      "Nó được sử dụng để tạo, thay đổi, xóa hoặc hiển thị các phân khu hiện có trên một đĩa cứng",
+      "Nó dùng để kiểm tra và sửa chữa một hoặc nhiều hệ thống tập tin"
+    ],
+    "ans": 2,
+    "exp": "Đề hỏi phát biểu ĐÚNG về lệnh fdisk:\n• fdisk là công cụ quản lý bảng phân vùng đĩa cứng: tạo mới, chỉnh sửa, xóa và hiển thị các phân vùng (partition).\n• Câu B mô tả lệnh mkfs (tạo hệ thống tập tin); câu D mô tả lệnh fsck (kiểm tra và sửa lỗi hệ thống tập tin)."
+  },
+  {
+    "id": "tt-17",
+    "origId": 17,
+    "source": "thi-thu",
+    "sourceFile": "Thi-Thu-CT179.docx",
+    "q": "Với thông tin 2 thư mục sharedata và sharedoc như sau, phát biểu nào sau đây là ĐÚNG? Biết rằng người tmtuan thuộc nhóm người dùng quantri.",
+    "opts": [
+      "Tất cả các người dùng thuộc nhóm quantri có quyền write trên thư mục sharedoc",
+      "Người dùng tmtuan có quyền write trên thư mục sharedata",
+      "Người dùng tmtuan là chủ sở hữu của thư mục sharedoc",
+      "Người dùng tmtuan có quyền write trên thư mục sharedoc"
+    ],
+    "ans": 1,
+    "exp": "Đề yêu cầu tìm phát biểu ĐÚNG. Cách đọc 10 ký tự quyền: [loại][user: rwx][group: rwx][other: rwx]\n• sharedata: drwxrwxr-x | owner = tmtuan (rwx), group = quantri (rwx), other = r-x → tmtuan là chủ sở hữu và có cả quyền w (write) → B ĐÚNG.\n• sharedoc: drwxr-xr-x | owner = root (rwx), group = quantri (r-x, không có w), other = r-x → A, C, D đều SAI vì tmtuan không phải owner của sharedoc và nhóm quantri chỉ có r-x trên sharedoc.",
+    "code": "drwxrwxr-x. 2 tmtuan quantri 4096 May  2 14:55 sharedata\ndrwxr-xr-x. 2 root   quantri 4096 May  2 14:55 sharedoc"
+  },
+  {
+    "id": "tt-18",
+    "origId": 18,
+    "source": "thi-thu",
+    "sourceFile": "Thi-Thu-CT179.docx",
+    "q": "Với thông tin thư mục sharedoc như sau, lệnh nào sau đây sẽ cấp cho người dùng tuanthai có cả 3 quyền read,write,execute trên thư mục sharedoc? Biết rằng người dùng tuanthai KHÔNG thuộc nhóm quantri.",
+    "opts": [
+      "chown tuanthai sharedoc",
+      "chmod 775 sharedoc",
+      "usermod -aG quantri tuanthai",
+      "chmod g+w sharedoc"
+    ],
+    "ans": 0,
+    "exp": "Thư mục sharedoc hiện có quyền 'drwxr-xr-x. 2 root quantri': chủ sở hữu có rwx, nhóm quantri có r-x, người khác có r-x. Đề cho biết tuanthai KHÔNG thuộc nhóm quantri và muốn tuanthai có cả 3 quyền rwx:\n• A ĐÚNG: 'chown tuanthai sharedoc' đổi chủ sở hữu từ root sang tuanthai → tuanthai được hưởng bộ quyền chủ sở hữu là rwx.\n• B SAI: 'chmod 775' chỉ cấp rwx cho chủ sở hữu và nhóm quantri; tuanthai thuộc other nên vẫn chỉ có r-x.\n• C SAI: thêm tuanthai vào nhóm quantri thì nhóm vẫn chỉ có quyền r-x (thiếu w).\n• D SAI: thêm quyền w cho nhóm quantri, nhưng tuanthai không thuộc nhóm quantri.",
+    "code": "drwxr-xr-x. 2 root   quantri 4096 May  2 14:55 sharedoc"
+  },
+  {
+    "id": "tt-19",
+    "origId": 19,
+    "source": "thi-thu",
+    "sourceFile": "Thi-Thu-CT179.docx",
+    "q": "Lệnh nào sau đây tìm kiếm tất cả các tập tin, thư mục có tên bắt đầu bằng 2 ký tự da trong thư mục cá nhân (home directory) của người dùng?",
+    "opts": [
+      "find da* ~",
+      "find da* /home",
+      "ls da /home",
+      "ls da* /"
+    ],
+    "ans": 0,
+    "exp": "Tìm các tập tin/thư mục có tên bắt đầu bằng 'da' (da*) trong thư mục cá nhân (home directory) của người dùng:\n• Ký hiệu '~' đại diện cho thư mục cá nhân (home directory) của người dùng hiện tại (ví dụ /home/tmtuan), còn /home là thư mục cha chứa tất cả thư mục cá nhân của mọi user.\n• Lệnh ls không tìm đệ quy như find (và '/' là thư mục gốc)."
+  },
+  {
+    "id": "tt-20",
+    "origId": 20,
+    "source": "thi-thu",
+    "sourceFile": "Thi-Thu-CT179.docx",
+    "q": "Phát biểu nào về hệ điều hành Linux sau là SAI?",
+    "opts": [
+      "Linux là một hệ điều hành mã nguồn mở",
+      "Linux được phát triển từ mã nguồn của hệ điều hành UNIX",
+      "Linux ra đời từ một dự án cá nhân của Linus Torvalds",
+      "Hệ điều hành Red Hat là một bản phân phối của hệ điều hành Linux"
+    ],
+    "ans": 1,
+    "exp": "Đề yêu cầu tìm phát biểu SAI về Linux:\n• Câu B SAI (đáp án cần chọn): Linux được Linus Torvalds viết mới hoàn toàn từ đầu vào năm 1991 (lấy cảm hứng thiết kế từ MINIX/UNIX), không sử dụng mã nguồn của hệ điều hành UNIX.\n• A, C, D đều ĐÚNG: Linux là mã nguồn mở, xuất phát từ dự án cá nhân của Linus Torvalds, và Red Hat là một bản phân phối (distro) của Linux."
+  },
+  {
+    "id": "tt-21",
+    "origId": 21,
+    "source": "thi-thu",
+    "sourceFile": "Thi-Thu-CT179.docx",
+    "q": "Với thông tin của nối kết mạng eth0 như hình bên dưới. Phát biểu nào sau đây là SAI?",
+    "opts": [
+      "eth0 đã nhận 7289 gói tin",
+      "Địa chỉ mạng của eth0 là 10.0.2.0",
+      "Địa chỉ IP của eth0 là 10.0.2.15",
+      "Địa chỉ MAC của eth0 là 08:00:27:E2:47:08"
+    ],
+    "ans": 0,
+    "exp": "Đề yêu cầu tìm phát biểu SAI từ kết quả ifconfig của eth0:\n• Câu A SAI (đáp án cần chọn): Dòng 'RX packets:14707 ... TX packets:7289' cho biết eth0 đã NHẬN (RX = Receive) 14707 gói tin và GỬI (TX = Transmit) 7289 gói tin.\n• B ĐÚNG: inet addr 10.0.2.15 với Mask 255.255.255.0 (/24) → địa chỉ mạng là 10.0.2.0.\n• C ĐÚNG: inet addr:10.0.2.15.\n• D ĐÚNG: HWaddr 08:00:27:E2:47:08 là địa chỉ MAC.",
+    "code": "eth0      Link encap:Ethernet  HWaddr 08:00:27:E2:47:08\n          inet addr:10.0.2.15  Bcast:10.0.2.255  Mask:255.255.255.0\n          inet6 addr: fe80::a00:27ff:fee2:4708/64 Scope:Link\n          UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1\n          RX packets:14707 errors:0 dropped:0 overruns:0 frame:0\n          TX packets:7289 errors:0 dropped:0 overruns:0 carrier:0\n          collisions:0 txqueuelen:1000\n          RX bytes:12104294 (11.5 MiB)  TX bytes:407770 (398.2 KiB)"
+  },
+  {
+    "id": "tt-22",
+    "origId": 22,
+    "source": "thi-thu",
+    "sourceFile": "Thi-Thu-CT179.docx",
+    "q": "Với kết quả của lệnh iptables -L --line-numbers như bên dưới, lệnh nào sẽ cho phép CHỈ máy tính có địa chỉ 192.168.0.10 ping tới hệ thống?",
+    "opts": [
+      "iptables -D INPUT 2\niptables -I INPUT 4 -p icmp -j ACCEPT",
+      "iptables -I INPUT 1 -p icmp -s 192.168.0.10 -j ACCEPT",
+      "iptables -A INPUT -p icmp -s 192.168.0.10 -j ACCEPT",
+      "iptables -I INPUT 5 -p icmp -s 192.168.0.10 -j ACCEPT\niptables -D INPUT 2"
+    ],
+    "ans": 3,
+    "exp": "Hiện tại trong bảng INPUT:\n• Luật số 2 đang là 'ACCEPT icmp -- anywhere anywhere' (cho phép MỌI máy ping tới hệ thống).\n• Luật số 5 là 'REJECT all' (chặn mọi gói tin còn lại).\nĐể CHỈ cho phép 192.168.0.10 ping:\n1) Chèn (-I) luật cho phép icmp từ '-s 192.168.0.10' vào vị trí 5 (ngay trước REJECT): iptables -I INPUT 5 -p icmp -s 192.168.0.10 -j ACCEPT\n2) Xóa (-D) luật số 2 đang cho phép mọi máy ping: iptables -D INPUT 2\n• Câu A không chỉ định -s 192.168.0.10; Câu B không xóa luật 2 nên mọi máy vẫn ping được; Câu C dùng -A (nối sau luật REJECT ở cuối) nên gói ping bị REJECT trước khi tới luật mới.",
+    "code": "Chain INPUT (policy ACCEPT)\nnum  target     prot opt source               destination\n1    ACCEPT     all  --  anywhere             anywhere             state RELATED,ESTABLISHED\n2    ACCEPT     icmp --  anywhere             anywhere\n3    ACCEPT     all  --  anywhere             anywhere\n4    ACCEPT     tcp  --  anywhere             anywhere             state NEW tcp dpt:ssh\n5    REJECT     all  --  anywhere             anywhere             reject-with icmp-host-prohibited"
+  },
+  {
+    "id": "tt-23",
+    "origId": 23,
+    "source": "thi-thu",
+    "sourceFile": "Thi-Thu-CT179.docx",
+    "q": "Lệnh nào sau đây tạm dừng tất cả các tiến trình có tên là httpd",
+    "opts": [
+      "killall -s KILL httpd",
+      "kill -s STOP httpd",
+      "kill -s KILL | pgrep httpd",
+      "killall -s STOP httpd"
+    ],
+    "ans": 3,
+    "exp": "Tạm dừng (pause) tất cả tiến trình theo tên:\n• 'killall' gửi tín hiệu tới tất cả tiến trình có tên 'httpd' (lệnh 'kill' chỉ nhận PID số, không nhận tên tiến trình).\n• Tín hiệu '-s STOP' tạm dừng tiến trình; còn '-s KILL' là buộc kết thúc hẳn tiến trình."
+  },
+  {
+    "id": "tt-24",
+    "origId": 24,
+    "source": "thi-thu",
+    "sourceFile": "Thi-Thu-CT179.docx",
+    "q": "Lệnh nào cho biết người dùng nào mới vừa đăng nhập vào hệ thống?",
+    "opts": [
+      "cat /var/log/wtmp | head -n 1",
+      "cat /var/log/wtmp | tail -n 1",
+      "last | head -n 1",
+      "last | tail -n 1"
+    ],
+    "ans": 2,
+    "exp": "Để xem người dùng vừa mới đăng nhập:\n• Lệnh 'last' đọc tập tin nhật ký nhị phân /var/log/wtmp và in ra danh sách các lượt đăng nhập theo thứ tự mới nhất ở trên cùng.\n• Vì vậy 'last | head -n 1' lấy dòng đầu tiên (lượt đăng nhập gần nhất). Còn 'cat /var/log/wtmp' sẽ ra ký tự nhị phân không đọc được."
+  },
+  {
+    "id": "tt-25",
+    "origId": 25,
+    "source": "thi-thu",
+    "sourceFile": "Thi-Thu-CT179.docx",
+    "q": "Phát biểu nào sau đây là SAI?",
+    "opts": [
+      "Lệnh shutdown -r now sẽ khởi động lại hệ thống ngay lập tức",
+      "MBR (master boot record) là sector đầu tiên của ổ đĩa cứng",
+      "Lệnh telinit 3 sẽ tắt (shutdown) hệ thống",
+      "GRUB cho phép nạp và khởi động các hệ điều hành khác nhau có trên hệ thống"
+    ],
+    "ans": 2,
+    "exp": "Đề yêu cầu tìm phát biểu SAI:\n• Câu C SAI (đáp án cần chọn): 'telinit 3' chuyển hệ thống sang runlevel 3 (chế độ đa người dùng giao diện dòng lệnh có mạng), không phải tắt máy (tắt máy là 'telinit 0').\n• A ĐÚNG: shutdown -r now khởi động lại ngay lập tức (-r = reboot).\n• B ĐÚNG: MBR là sector đầu tiên (512 byte đầu) của ổ đĩa.\n• D ĐÚNG: GRUB là boot loader hỗ trợ chọn khởi động nhiều hệ điều hành."
+  },
+  {
+    "id": "tt-26",
+    "origId": 26,
+    "source": "thi-thu",
+    "sourceFile": "Thi-Thu-CT179.docx",
+    "q": "Lệnh nào cho phép liệt kê các nối kết mạng vào/ra trên một máy tính sử dụng hệ điều hành Linux?",
+    "opts": [
+      "netstat",
+      "ping",
+      "wireshark",
+      "traceroute"
+    ],
+    "ans": 0,
+    "exp": "Lệnh 'netstat' dùng để liệt kê các kết nối mạng vào/ra, cổng đang lắng nghe và bảng định tuyến trên Linux.\n• ping: kiểm tra kết nối tới một host; traceroute: dò đường đi qua các router; wireshark: phần mềm bắt/phân tích gói tin."
+  },
+  {
+    "id": "tt-27",
+    "origId": 27,
+    "source": "thi-thu",
+    "sourceFile": "Thi-Thu-CT179.docx",
+    "q": "CentOS lưu tập tin cấu hình giao tiếp mạng trong thư mục nào sau đây?",
+    "opts": [
+      "/etc/",
+      "/etc/network/",
+      "/etc/sysconfig/network-scripts/",
+      "/var/network-scripts/"
+    ],
+    "ans": 2,
+    "exp": "Trên CentOS/RHEL (phiên bản dùng network-scripts), các tập tin cấu hình giao tiếp mạng (như ifcfg-eth0, ifcfg-ens33) được lưu trong thư mục /etc/sysconfig/network-scripts/.\n• Lưu ý: /etc/network/ (interfaces) thường dùng trên họ Debian/Ubuntu."
+  },
+  {
+    "id": "tt-28",
+    "origId": 28,
+    "source": "thi-thu",
+    "sourceFile": "Thi-Thu-CT179.docx",
+    "q": "Chuẩn nào sau đây là hệ thống tập tin tiêu chuẩn của các hệ điều hành Windows?",
+    "opts": [
+      "JFS",
+      "ext4",
+      "ext3",
+      "NTFS"
+    ],
+    "ans": 3,
+    "exp": "NTFS (New Technology File System) là hệ thống tập tin tiêu chuẩn của các hệ điều hành Windows hiện đại.\n• ext3, ext4 là hệ thống tập tin phổ biến của Linux; JFS là hệ thống tập tin journaling do IBM phát triển cho AIX/Linux."
+  },
+  {
+    "id": "tt-29",
+    "origId": 29,
+    "source": "thi-thu",
+    "sourceFile": "Thi-Thu-CT179.docx",
+    "q": "Phát biểu nào sau đây là ĐÚNG?",
+    "opts": [
+      "Người dùng root không thể thay đổi mật khẩu cho một người dùng quản trị (superuser) khác",
+      "Trường thứ hai trong tập tin /etc/passwd chứa các mật khẩu được mã hóa của các người dùng",
+      "Linux hỗ trợ các tính năng liên quan đến \"tuổi\" của mật khẩu (password aging) được quản lý thông qua lệnh passwd",
+      "Người dùng có thể dùng lệnh passwd để thay đổi mật khẩu của chính họ"
+    ],
+    "ans": 3,
+    "exp": "Đề yêu cầu tìm phát biểu ĐÚNG:\n• Câu D ĐÚNG: Mọi người dùng bình thường đều có thể chạy lệnh 'passwd' để đổi mật khẩu của chính mình.\n• A SAI: root có toàn quyền đổi mật khẩu cho bất kỳ tài khoản nào (kể cả tài khoản quản trị khác).\n• B SAI: Mật khẩu băm hiện nay lưu trong /etc/shadow, trường thứ 2 trong /etc/passwd thường chỉ là ký tự 'x'.\n• C SAI: Tuổi mật khẩu (password aging) được quản lý chuyên biệt bằng lệnh 'chage'."
+  },
+  {
+    "id": "tt-30",
+    "origId": 30,
+    "source": "thi-thu",
+    "sourceFile": "Thi-Thu-CT179.docx",
+    "q": "Thông tin nào dùng để phân biệt các dịch vụ (service) mạng khác nhau trên một máy tính?",
+    "opts": [
+      "Địa chỉ MAC",
+      "Cổng (port)",
+      "Địa chỉ IPv6",
+      "Tên miền (domain name)"
+    ],
+    "ans": 1,
+    "exp": "Trên cùng một máy tính (cùng địa chỉ IP/MAC), số cổng (port) ở tầng Transport (TCP/UDP) dùng để phân biệt các dịch vụ mạng khác nhau (ví dụ: SSH cổng 22, HTTP cổng 80, DNS cổng 53)."
+  },
+  {
+    "id": "tt-31",
+    "origId": 31,
+    "source": "thi-thu",
+    "sourceFile": "Thi-Thu-CT179.docx",
+    "q": "Công việc nào KHÔNG phải là một trong ba công việc chính của người quản trị hệ thống trong việc quản trị máy trạm (desktop)",
+    "opts": [
+      "Nâng cấp hệ thống (hệ điều hành, phần mềm, ...)",
+      "Cài đặt ban đầu (hệ điều hành, phần mềm, ...)",
+      "Cấu hình mạng",
+      "Lắp ráp, sửa chữa phần cứng"
+    ],
+    "ans": 3,
+    "exp": "Trong giáo trình CT179 (bài 002-Desktops), 3 công việc chính khi quản trị máy trạm là: (1) Cài đặt ban đầu (OS, phần mềm), (2) Nâng cấp hệ thống, và (3) Cấu hình mạng.\n• Lắp ráp, sửa chữa phần cứng không nằm trong 3 công việc chính này."
+  },
+  {
+    "id": "tt-32",
+    "origId": 32,
+    "source": "thi-thu",
+    "sourceFile": "Thi-Thu-CT179.docx",
+    "q": "Phát biểu nào sau đây là SAI về quyền trên tập tin/thư mục?",
+    "opts": [
+      "\"drwxr-x---\": cho phép tất cả các người dùng liệt kê nội dung của thư mục này",
+      "\"-rwxr-xr-x\": là một tập hợp quyền thích hợp cho một shell script mà bạn viết và muốn tất cả các người dùng khác có thể thực thi",
+      "\"drwx------\": là các quyền thích hợp cho một thư mục chứa thông tin cá nhân của bạn",
+      "\"-r--r--r--\": là chỉ đọc (read-only) cho tất cả các người dùng"
+    ],
+    "ans": 0,
+    "exp": "Đề yêu cầu tìm phát biểu SAI về quyền tập tin/thư mục:\n• Câu A SAI (đáp án cần chọn): Chuỗi 'drwxr-x---' có 3 quyền là: chủ sở hữu (rwx), nhóm (r-x), và những người dùng khác/others (--- = không có quyền gì). Vì others là '---', không phải tất cả người dùng đều liệt kê được nội dung thư mục này.\n• B ĐÚNG: -rwxr-xr-x cho phép mọi người đều đọc và thực thi shell script.\n• C ĐÚNG: drwx------ chỉ cho phép chủ sở hữu truy cập thư mục cá nhân.\n• D ĐÚNG: -r--r--r-- chỉ cho phép đọc đối với tất cả."
+  },
+  {
+    "id": "tt-33",
+    "origId": 33,
+    "source": "thi-thu",
+    "sourceFile": "Thi-Thu-CT179.docx",
+    "q": "Công nghệ nào ghép nhiều ổ đĩa cứng vật lí thành một hệ thống ổ đĩa cứng có chức năng làm tăng tốc độ đọc/ghi hoặc làm tăng tính an toàn cho dữ liệu chứa trên hệ thống ổ đĩa hoặc là kết hợp cả hai yếu tố trên?",
+    "opts": [
+      "Sao lưu dữ liệu (data backup)",
+      "SCSI (Small Computer Systems Interface)",
+      "RAID (Redundant Arrays of Independent Disks)",
+      "SSD (Solid-state drive)"
+    ],
+    "ans": 2,
+    "exp": "RAID (Redundant Arrays of Independent Disks) ghép nhiều ổ đĩa vật lý thành một hệ thống logic nhằm tăng tốc độ đọc/ghi (như RAID 0), tăng an toàn dự phòng (như RAID 1), hoặc kết hợp cả hai (như RAID 5, RAID 10)."
+  },
+  {
+    "id": "tt-34",
+    "origId": 34,
+    "source": "thi-thu",
+    "sourceFile": "Thi-Thu-CT179.docx",
+    "q": "Lệnh nào sau đây cho phép đưa người dùng tmtuan ra khỏi nhóm wheel",
+    "opts": [
+      "usermod -aG tmtuan wheel",
+      "userdel -d wheel tmtuan",
+      "userdel -d tmtuan wheel",
+      "gpasswd -d tmtuan wheel"
+    ],
+    "ans": 3,
+    "exp": "Lệnh 'gpasswd -d <user> <group>' dùng để xóa (delete) một người dùng khỏi nhóm phụ. Ở đây 'gpasswd -d tmtuan wheel' đưa tmtuan ra khỏi nhóm wheel.\n• usermod -aG: thêm vào nhóm (và đúng cú pháp phải là -aG wheel tmtuan).\n• userdel dùng để xóa tài khoản người dùng chứ không có cờ -d để rút khỏi nhóm."
+  },
+  {
+    "id": "tt-35",
+    "origId": 35,
+    "source": "thi-thu",
+    "sourceFile": "Thi-Thu-CT179.docx",
+    "q": "Lệnh nào cho phép xem trạng thái của dịch vụ httpd?",
+    "opts": [
+      "service httpd start",
+      "systemctl status httpd",
+      "systemctl restart httpd",
+      "service httpd restart"
+    ],
+    "ans": 1,
+    "exp": "Trên CentOS 7+ dùng systemd, lệnh 'systemctl status httpd' hiển thị trạng thái đang chạy/dừng, PID và các dòng log gần nhất của dịch vụ httpd.\n• start là khởi động; restart là khởi động lại."
+  },
+  {
+    "id": "tt-36",
+    "origId": 36,
+    "source": "thi-thu",
+    "sourceFile": "Thi-Thu-CT179.docx",
+    "q": "Bạn chỉ muốn đăng nhập vào máy tính Linux/CentOS với tư cách người dùng root cho việc bảo trì hệ thống. Bạn sẽ khởi động máy tính vào runlevel nào?",
+    "opts": [
+      "1",
+      "2",
+      "0",
+      "3"
+    ],
+    "ans": 0,
+    "exp": "Bảng runlevel trên Linux/CentOS:\n• 0: Tắt máy (halt/shutdown)\n• 1 (hoặc S): Chế độ đơn người dùng (Single-user mode) — đăng nhập trực tiếp với quyền root để bảo trì/sửa lỗi hệ thống.\n• 2: Đa người dùng không có NFS/mạng đầy đủ\n• 3: Đa người dùng giao diện dòng lệnh có mạng\n• 5: Đa người dùng giao diện đồ họa\n• 6: Khởi động lại (reboot)"
+  },
+  {
+    "id": "tt-37",
+    "origId": 37,
+    "source": "thi-thu",
+    "sourceFile": "Thi-Thu-CT179.docx",
+    "q": "Để CHỈ cho phép những người dùng thuộc nhóm người dùng bangiamdoc truy cập từ xa tới hệ thống thông qua dịch vụ ssh, chúng ta phải?",
+    "opts": [
+      "Thêm dòng DenyUsers bangiamdoc vào tập tin /etc/ssh/sshd_config",
+      "Thêm dòng DenyGroups bangiamdoc vào tập tin /etc/ssh/sshd_config",
+      "Thêm dòng AllowUsers bangiamdoc vào tập tin /etc/ssh/sshd_config",
+      "Thêm dòng AllowGroups bangiamdoc vào tập tin /etc/ssh/sshd_config"
+    ],
+    "ans": 3,
+    "exp": "Trong tập tin cấu hình máy chủ SSH (/etc/ssh/sshd_config):\n• AllowGroups <tên_nhóm>: CHỈ cho phép các người dùng thuộc nhóm đó được phép đăng nhập SSH.\n• AllowUsers áp dụng cho tên từng user riêng lẻ, còn DenyUsers / DenyGroups dùng để cấm."
+  },
+  {
+    "id": "tt-38",
+    "origId": 38,
+    "source": "thi-thu",
+    "sourceFile": "Thi-Thu-CT179.docx",
+    "q": "Phát biểu nào sau đây về lệnh sudo là SAI?",
+    "opts": [
+      "Các lệnh thực hiện với quyền sudo sẽ KHÔNG được ghi nhật ký (log) lại",
+      "Lệnh sudo cho phép người dùng thực thi các lệnh với quyền của một người dùng khác",
+      "Với lệnh sudo chúng ta không cần phải chia sẻ mật khẩu tài khoản root cho nhiều người",
+      "Có thể giới hạn quyền sudo của người dùng chỉ có thể thực hiện các thao tác về mạng (networking)"
+    ],
+    "ans": 0,
+    "exp": "Đề yêu cầu tìm phát biểu SAI về lệnh sudo:\n• Câu A SAI (đáp án cần chọn): Mọi lệnh chạy với quyền sudo ĐỀU được ghi nhật ký (thường vào /var/log/secure trên CentOS hoặc /var/log/auth.log trên Ubuntu) để kiểm soát và truy vết.\n• B, C, D đều ĐÚNG: sudo cho phép chạy lệnh với quyền user khác (mặc định root), không cần chia sẻ mật khẩu root, và có thể cấu hình trong /etc/sudoers để giới hạn người dùng chỉ chạy một số lệnh nhất định (như thao tác mạng)."
+  },
+  {
+    "id": "tt-39",
+    "origId": 39,
+    "source": "thi-thu",
+    "sourceFile": "Thi-Thu-CT179.docx",
+    "q": "Với nội dung tập tin /etc/sudoers như bên dưới, lệnh nào sau đây có thể cho người dùng tmtuan có quyền sudo? Biết rằng nhóm người dùng wheel, bangiamdoc, sudo đã được tạo sẵn.",
+    "opts": [
+      "usermod -aG bangiamdoc tmtuan",
+      "usermod -aG wheel tmtuan",
+      "usermod -aG tmtuan wheel",
+      "usermod -aG sudo tmtuan"
+    ],
+    "ans": 3,
+    "exp": "Phân tích từng dòng trong /etc/sudoers:\n• '# %wheel ALL=(ALL) ALL': có dấu '#' ở đầu là dòng chú thích (bị vô hiệu hóa), nên thêm vào nhóm wheel sẽ KHÔNG có quyền sudo.\n• 'bangiamdoc ALL=(ALL) ALL': không có dấu '%' ở trước → quy định cho USER tên bangiamdoc, KHÔNG phải nhóm bangiamdoc.\n• '%sudo ALL=(ALL) ALL': có dấu '%' ở trước → quy định cho NHÓM sudo.\nVì vậy chạy 'usermod -aG sudo tmtuan' (thêm tmtuan vào nhóm sudo) sẽ cấp quyền sudo cho tmtuan.",
+    "code": "# %wheel      ALL=(ALL)       ALL\nbangiamdoc      ALL=(ALL)       ALL\n%sudo           ALL=(ALL)       ALL"
+  },
+  {
+    "id": "tt-40",
+    "origId": 40,
+    "source": "thi-thu",
+    "sourceFile": "Thi-Thu-CT179.docx",
+    "q": "Thiết bị mạng nào hoạt động ở tầng Datalink của mô hình TCP/IP, cho phép nối kết mạng các thiết bị theo hình sao (star)?",
+    "opts": [
+      "Router",
+      "Hub",
+      "Firewall",
+      "Switch"
+    ],
+    "ans": 3,
+    "exp": "Switch hoạt động ở tầng Data Link (dùng địa chỉ MAC để học và chuyển tiếp khung dữ liệu chính xác tới từng cổng) và kết nối các thiết bị theo mô hình hình sao (star).\n• Hub hoạt động ở tầng Physical; Router ở tầng Network; Firewall là thiết bị tường lửa lọc gói."
+  },
+  {
+    "id": "tt-41",
+    "origId": 41,
+    "source": "thi-thu",
+    "sourceFile": "Thi-Thu-CT179.docx",
+    "q": "Phát biểu nào sau đây là SAI về tài khoản người dùng?",
+    "opts": [
+      "Một tài khoản người dùng luôn được kết hợp với một tên người dùng và một số định danh (UID)",
+      "Thông tin tài khoản người dùng cục bộ được lưu trữ trong tập tin /etc/passwd",
+      "Có thể tạo tài khoản người dùng mới có số định danh (UID) trùng với số định danh của người dùng root",
+      "Một người dùng khi mới được tạo mặc định không là thành viên của một nhóm (group) nào và có thể được hiệu chỉnh để trở thành thành viên của nhiều nhóm khác nhau"
+    ],
+    "ans": 3,
+    "exp": "Đề yêu cầu tìm phát biểu SAI về tài khoản người dùng:\n• Câu D SAI (đáp án cần chọn): Khi mới tạo tài khoản trên Linux, mỗi người dùng BẮT BUỘC phải thuộc ít nhất một nhóm chính (primary group), không thể không thuộc nhóm nào.\n• A, B ĐÚNG: Mỗi user gắn với username + UID và lưu thông tin trong /etc/passwd.\n• C ĐÚNG: Về mặt kỹ thuật có thể tạo user khác có UID = 0 trùng với root (ví dụ useradd -o -u 0)."
+  },
+  {
+    "id": "tt-42",
+    "origId": 42,
+    "source": "thi-thu",
+    "sourceFile": "Thi-Thu-CT179.docx",
+    "q": "Trên hệ điều hành CentOS, tập tin nhật ký (log file) nào chứa thông tin về các sự kiện liên quan đến an ninh hệ thống?",
+    "opts": [
+      "/var/log/messages",
+      "/etc/log/messages",
+      "/etc/log/secure",
+      "/var/log/secure"
+    ],
+    "ans": 3,
+    "exp": "Trên CentOS/RHEL, tập tin /var/log/secure lưu toàn bộ các sự kiện liên quan đến xác thực và an ninh hệ thống (đăng nhập SSH, su, sudo, thêm/sửa user...).\n• /var/log/messages lưu thông điệp chung của hệ thống.\n• /etc/log/... là đường dẫn sai (log luôn nằm trong /var/log/)."
+  },
+  {
+    "id": "tt-43",
+    "origId": 43,
+    "source": "thi-thu",
+    "sourceFile": "Thi-Thu-CT179.docx",
+    "q": "Mô hình mạng TCP/IP bao gồm các tầng theo thứ tự là?",
+    "opts": [
+      "Application → Transport → Data link → Physical",
+      "Application → Network → Data link → Physical",
+      "Application → Network → Data link → Transport → Physical",
+      "Application → Transport → Network → Data link → Physical"
+    ],
+    "ans": 3,
+    "exp": "Theo mô hình TCP/IP 5 tầng (mô hình lai dùng trong môn học), thứ tự các tầng từ trên xuống dưới là:\nApplication → Transport → Network → Data link → Physical."
+  },
+  {
+    "id": "tt-44",
+    "origId": 44,
+    "source": "thi-thu",
+    "sourceFile": "Thi-Thu-CT179.docx",
+    "q": "Phát biểu nào về việc theo dõi hệ thống (monitoring) là sau đây SAI?",
+    "opts": [
+      "Theo dõi hệ thống giúp dự đoán và tránh những sự cố cho hệ thống trong tương lai",
+      "Theo dõi hệ thống giúp nhanh chóng phát hiện và xử lý các sự cố trong hệ thống",
+      "Theo dõi hệ thống cung cấp dữ liệu cần thiết cho công việc quản trị hệ thống",
+      "Theo dõi hệ thống chỉ có thể thực ở chế độ thời gian thực (real-time)"
+    ],
+    "ans": 3,
+    "exp": "Đề yêu cầu tìm phát biểu SAI về theo dõi hệ thống (monitoring):\n• Câu D SAI (đáp án cần chọn): Monitoring KHÔNG chỉ thực hiện theo thời gian thực (real-time), mà còn theo dõi/phân tích qua tập tin nhật ký (log), biểu đồ xu hướng và số liệu lịch sử.\n• A, B, C đều ĐÚNG: monitoring giúp phát hiện sớm, dự đoán/tránh sự cố và cung cấp dữ liệu cho quản trị."
+  },
+  {
+    "id": "tt-45",
+    "origId": 45,
+    "source": "thi-thu",
+    "sourceFile": "Thi-Thu-CT179.docx",
+    "q": "Giải pháp nào sau đây KHÔNG giải quyết vấn đề thiếu địa chỉ của IPv4?",
+    "opts": [
+      "IPv6",
+      "NAT",
+      "CIDR",
+      "DNS"
+    ],
+    "ans": 3,
+    "exp": "Đề hỏi giải pháp KHÔNG giải quyết vấn đề thiếu địa chỉ IPv4:\n• DNS chỉ làm nhiệm vụ phân giải tên miền sang địa chỉ IP (và ngược lại), không tạo thêm hay tiết kiệm địa chỉ IPv4.\n• Còn IPv6 (mở rộng địa chỉ lên 128-bit), NAT (dùng chung IP công cộng cho nhiều máy nội bộ), CIDR (chia mạng linh hoạt không phân lớp) đều giải quyết bài toán thiếu địa chỉ IPv4."
+  },
+  {
+    "id": "tt-46",
+    "origId": 46,
+    "source": "thi-thu",
+    "sourceFile": "Thi-Thu-CT179.docx",
+    "q": "512B đầu tiên của ổ đĩa khởi động (chế độ BIOS) chứa thông tin gì?",
+    "opts": [
+      "Chứa bảng phân khu (partition table) và đoạn mã để chạy boot loader",
+      "Chứa đoạn mã kiểm tra các thành phần phần cứng máy tính",
+      "Chứa đoạn mã đơn giản hóa của nhân hệ điều hành",
+      "Chứa đoạn mã kiểm tra lỗi trên ổ đĩa"
+    ],
+    "ans": 0,
+    "exp": "Trong chế độ khởi động BIOS truyền thống, 512 byte đầu tiên của ổ đĩa khởi động là MBR (Master Boot Record), gồm:\n• 446 byte: mã khởi động (boot loader stage 1).\n• 64 byte: bảng phân khu (partition table — tối đa 4 phân vùng chính).\n• 2 byte: chữ ký nhận dạng MBR (0x55AA)."
+  },
+  {
+    "id": "tt-47",
+    "origId": 47,
+    "source": "thi-thu",
+    "sourceFile": "Thi-Thu-CT179.docx",
+    "q": "Lệnh nào sau đây sẽ tự động phân quyền mặc nhiên trên các thư mục mới được tạo ra:\n+ Chủ sở hữu có cả 3 quyền read, write, execute;\n+ Nhóm chủ sở hữu có quyền read, execute;\n+ Những người khác không có quyền gì.",
+    "opts": [
+      "umask 720",
+      "chmod 027",
+      "umask 027",
+      "chmod 720"
+    ],
+    "ans": 2,
+    "exp": "Phân quyền mong muốn trên thư mục mới tạo:\n• Chủ sở hữu: read, write, execute (rwx = 7)\n• Nhóm chủ sở hữu: read, execute (r-x = 5)\n• Người khác: không có quyền gì (--- = 0)\n→ Quyền đích là 750. Mặc định thư mục được tạo với quyền cơ sở 777.\n→ Giá trị umask cần đặt = 777 - 750 = 027 → Lệnh là 'umask 027' (lệnh chmod chỉ đổi quyền thư mục có sẵn, không đặt mặc định cho thư mục mới)."
+  },
+  {
+    "id": "tt-48",
+    "origId": 48,
+    "source": "thi-thu",
+    "sourceFile": "Thi-Thu-CT179.docx",
+    "q": "Phát biểu nào sau là SAI?",
+    "opts": [
+      "Không thể đổi UID của tài khoản root",
+      "Tên đăng nhập (username) có thể chứa ký tự viết hoa",
+      "Không thể có nhiều tài khoản người dùng trùng tên đăng nhập (username)",
+      "Tài khoản root có UID là 0"
+    ],
+    "ans": 0,
+    "exp": "Đề yêu cầu tìm phát biểu SAI:\n• Câu A SAI (đáp án cần chọn): Về kỹ thuật, UID của tài khoản root hoàn toàn có thể thay đổi được trong /etc/passwd (tuy nhiên nếu đổi UID của root khác 0 thì tài khoản 'root' đó không còn đặc quyền siêu người dùng nữa, vì nhân Linux xác định siêu người dùng bằng UID == 0).\n• B ĐÚNG: Username trên Linux có phân biệt hoa/thường và có thể chứa ký tự viết hoa.\n• C ĐÚNG: Username phải là duy nhất trong hệ thống.\n• D ĐÚNG: Mặc định tài khoản root có UID = 0."
+  },
+  {
+    "id": "tt-49",
+    "origId": 49,
+    "source": "thi-thu",
+    "sourceFile": "Thi-Thu-CT179.docx",
+    "q": "Phát biểu nào sau đây là SAI?",
+    "opts": [
+      "Các gói phần mềm trên hệ điều hành Red Hat/CentOS có định dạng là deb",
+      "Lệnh yum update cập nhật tất cả gói phần mềm có trên hệ thống",
+      "Có thể tạo kho phần mềm (repository) riêng thay vì dùng các kho phần mềm có sẵn",
+      "Có thể gở bỏ các gói phần mềm đã được cài đặt bằng lệnh yum remove"
+    ],
+    "ans": 0,
+    "exp": "Đề yêu cầu tìm phát biểu SAI:\n• Câu A SAI (đáp án cần chọn): Các gói phần mềm trên Red Hat/CentOS có định dạng là RPM (.rpm), còn định dạng .deb dùng cho Debian/Ubuntu.\n• B, C, D đều ĐÚNG: yum update cập nhật các gói; có thể tạo kho phần mềm (local/custom repository) riêng; và gỡ gói bằng 'yum remove'."
+  },
+  {
+    "id": "tt-50",
+    "origId": 50,
+    "source": "thi-thu",
+    "sourceFile": "Thi-Thu-CT179.docx",
+    "q": "Các phát biểu sau đây về trách nhiệm nghề nghiệp của một người quản trị hệ thống là ĐÚNG (True) hay SAI (False)?\n1) Liên tục học tập kiến thức chuyên môn để thực hiện tốt công việc\n2) Tuyệt đối tôn trọng quyền riêng tư về thông tin và dữ liệu của các người dùng khác trong hệ thống\n3) Tuân thủ các qui trình làm việc để tránh các sự cố nghề nghiệp.",
+    "opts": [
+      "Đúng",
+      "Sai"
+    ],
+    "ans": 0,
+    "exp": "Cả 3 nội dung đều là các nguyên tắc đạo đức và trách nhiệm nghề nghiệp cốt lõi của người quản trị hệ thống (học tập liên tục, tôn trọng quyền riêng tư dữ liệu người dùng, và tuân thủ quy trình làm việc chuẩn để hạn chế rủi ro)."
+  },
+  {
+    "id": "slide-1",
+    "origId": 1,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "001-Welcome",
+    "q": "Hệ điều hành Linux được Linus Torvalds khởi tạo vào năm nào và xuất phát từ ý tưởng dựa trên hệ điều hành nào?",
+    "opts": [
+      "Năm 1994, từ dự án Solaris của Sun",
+      "Năm 1989, từ mã nguồn AT&T UNIX",
+      "Năm 1993, từ mã nguồn 4.4BSD-Lite",
+      "Năm 1991, như một nhánh ý tưởng từ Minix"
+    ],
+    "ans": 3,
+    "exp": "Linux ra đời năm 1991 do Linus Torvalds phát triển từ ý tưởng Minix, không lấy mã nguồn AT&T hay BSD.\nNgoài ra: Solaris dùng của Sun, 4.4BSD-Lite là của BSD, không liên quan đến nguồn gốc Linux."
+  },
+  {
+    "id": "slide-2",
+    "origId": 2,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "001-Welcome",
+    "q": "Phiên bản BSD cuối cùng không còn chứa mã nguồn của AT&T — làm nền tảng cho FreeBSD, NetBSD và OpenBSD — là phiên bản nào?",
+    "opts": [
+      "3BSD (1979)",
+      "4.4BSD-AT&T",
+      "4.4BSD-Lite",
+      "1BSD (1977)"
+    ],
+    "ans": 2,
+    "exp": "4.4BSD-Lite là bản phát hành không còn mã nguồn AT&T, là nền tảng của FreeBSD, NetBSD, OpenBSD.\nCác bản 1BSD/3BSD vẫn chứa mã nguồn AT&T UNIX; 4.4BSD-Lite đã loại bỏ hoàn toàn phần mã độc quyền này."
+  },
+  {
+    "id": "slide-3",
+    "origId": 3,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "001-Welcome",
+    "q": "Trong hệ thống trang hướng dẫn (man page) trên Linux, mục số 8 (section 8) dùng để mô tả loại tài liệu nào?",
+    "opts": [
+      "Các lời gọi hệ thống (system calls)",
+      "Các lệnh quản trị hệ thống (system administration commands)",
+      "Các định dạng tập tin chuẩn (standard file formats)",
+      "Các lệnh mức người dùng và ứng dụng"
+    ],
+    "ans": 1,
+    "exp": "Section 1: user commands, 2: system calls, 3: library calls, 4: device drivers, 5: file formats, 8: sysadmin commands.\nGhi nhớ nhanh các section hay hỏi: 1 = Lệnh người dùng, 2 = System calls, 5 = Định dạng file (/etc/passwd...), 8 = Lệnh quản trị (fdisk, mount...)."
+  },
+  {
+    "id": "slide-4",
+    "origId": 4,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "001-Welcome",
+    "q": "Lệnh nào sau đây dùng để liệt kê tất cả các trang man có chứa từ khóa \"network\"?",
+    "opts": [
+      "man -l network",
+      "man -s network",
+      "man -k network",
+      "man -c network"
+    ],
+    "ans": 2,
+    "exp": "man -k topic tìm kiếm và liệt kê các trang man liên quan đến từ khóa topic.\nman -k tương đương với lệnh apropos; còn man -s <section> dùng để chỉ định số mục (ví dụ man 5 passwd)."
+  },
+  {
+    "id": "slide-5",
+    "origId": 5,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "001-Welcome",
+    "q": "Theo slide môn học, khía cạnh nào sau đây của quản trị hệ thống được nhấn mạnh là \"có lẽ quan trọng nhất\" (Perhaps most important aspect)?",
+    "opts": [
+      "Sao lưu và phục hồi hệ thống tập tin (backups/restores)",
+      "Viết tài liệu hướng dẫn FAQ",
+      "Cài đặt giao diện đồ họa cho máy trạm",
+      "Cấu hình dịch vụ in ấn mạng"
+    ],
+    "ans": 0,
+    "exp": "Trong slide 001-Welcome, \"Filesystem backups/restores\" được ghi chú \"Perhaps most important aspect!\".\nNếu hệ thống gặp sự cố nặng, bản sao lưu (backup) tốt là tuyến phòng thủ cuối cùng để khôi phục dữ liệu."
+  },
+  {
+    "id": "slide-6",
+    "origId": 6,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "002-Desktops",
+    "q": "Công cụ cài đặt hệ điều hành tự động nào sau đây thuộc về hệ điều hành Red Hat/CentOS?",
+    "opts": [
+      "Kickstart",
+      "JumpStart",
+      "AutoYaST",
+      "Preseed"
+    ],
+    "ans": 0,
+    "exp": "JumpStart (Solaris), Kickstart (Red Hat), AutoYaST (SUSE), Preseed (Debian/Ubuntu)."
+  },
+  {
+    "id": "slide-7",
+    "origId": 7,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "002-Desktops",
+    "q": "Trong mô hình vòng đời máy tính của Evard (1997) gồm 5 trạng thái (New, Clean, Configured, Unknown, Off), máy tính chỉ thực sự sử dụng được khi ở trạng thái nào?",
+    "opts": [
+      "New",
+      "Clean",
+      "Unknown",
+      "Configured"
+    ],
+    "ans": 3,
+    "exp": "Máy tính chỉ usable ở trạng thái Configured; quá trình suy thoái dần từ Configured sang Unknown gọi là Entropy."
+  },
+  {
+    "id": "slide-8",
+    "origId": 8,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "002-Desktops",
+    "q": "Để làm chậm quá trình \"entropy\" (mất dần trạng thái chuẩn) trên các máy trạm Linux, quản trị viên nên áp dụng biện pháp nào?",
+    "opts": [
+      "Luôn giữ nguyên hệ điều hành cài sẵn của nhà sản xuất",
+      "Cấp quyền root cho tất cả người dùng để họ tự sửa lỗi",
+      "Hạn chế quyền root và kiểm soát chặt nơi có thể thay đổi/cài đặt phần mềm",
+      "Tắt toàn bộ cơ chế cập nhật tự động"
+    ],
+    "ans": 2,
+    "exp": "Giảm entropy bằng cách giới hạn quyền root và kiểm soát các thay đổi hệ thống / ứng dụng bên thứ ba."
+  },
+  {
+    "id": "slide-9",
+    "origId": 9,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "002-Desktops",
+    "q": "Thành phần phần cứng nào trên máy chủ được đánh giá là dễ hỏng đứng thứ 2 (2nd most failure-prone part)?",
+    "opts": [
+      "Bộ nhớ RAM",
+      "Bộ nguồn (Power supply)",
+      "Card mạng (NIC)",
+      "Bộ xử lý CPU"
+    ],
+    "ans": 1,
+    "exp": "Slide 002-Desktops nêu bộ nguồn là linh kiện dễ hỏng thứ hai, nên dùng nguồn dự phòng cắm vào các UPS khác nhau."
+  },
+  {
+    "id": "slide-10",
+    "origId": 10,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "002-Desktops",
+    "q": "Phát biểu nào sau đây là ĐÚNG về thiết kế và quản trị dịch vụ (managing services)?",
+    "opts": [
+      "Khi dùng RAID gương (mirrored disks), không cần sao lưu dữ liệu nữa",
+      "Các dịch vụ độc lập nên gom chung vào một máy chủ duy nhất để dễ quản lý",
+      "Nên ưu tiên giao thức đóng (proprietary) để tránh thay đổi tương thích",
+      "Người dùng nên truy cập dịch vụ qua tên chung (như www, imap, pop) để dễ di chuyển máy chủ"
+    ],
+    "ans": 3,
+    "exp": "Machine independence: truy cập dịch vụ bằng tên chung giúp việc chuyển sang máy chủ mới trong suốt với người dùng. RAID không thay thế backup."
+  },
+  {
+    "id": "slide-11",
+    "origId": 11,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "003-Accounts",
+    "q": "Trong tập tin /etc/passwd, có tất cả bao nhiêu trường thông tin ngăn cách nhau bởi dấu hai chấm (:)?",
+    "opts": [
+      "7 trường",
+      "6 trường",
+      "9 trường",
+      "5 trường"
+    ],
+    "ans": 0,
+    "exp": "/etc/passwd gồm 7 trường: login_name:password:UID:GID:GECOS:home_dir:login_shell. (/etc/shadow mới có 9 trường.)\n7 trường của /etc/passwd: (1) tên đăng nhập : (2) mật khẩu/x : (3) UID : (4) GID : (5) mô tả/GECOS : (6) thư mục home : (7) shell đăng nhập."
+  },
+  {
+    "id": "slide-12",
+    "origId": 12,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "003-Accounts",
+    "q": "Nếu trường mật khẩu của một tài khoản trong tập tin /etc/passwd bị để trống (empty), điều gì sẽ xảy ra?",
+    "opts": [
+      "Có thể đăng nhập mà không cần mật khẩu",
+      "Hệ thống tự động lấy mật khẩu từ /etc/shadow",
+      "Tài khoản bị xóa ở lần khởi động tiếp theo",
+      "Tài khoản bị khóa hoàn toàn"
+    ],
+    "ans": 0,
+    "exp": "Không bao giờ được để trống trường mật khẩu trong /etc/passwd vì sẽ cho phép đăng nhập không cần mật khẩu.\nTrong thực tế trường thứ 2 của /etc/passwd luôn đặt là 'x' để trỏ sang mật khẩu băm trong /etc/shadow."
+  },
+  {
+    "id": "slide-13",
+    "origId": 13,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "003-Accounts",
+    "q": "Tập tin mẫu chứa các tập tin khởi tạo môi trường mặc định (như .bashrc, .bash_profile) được sao chép vào thư mục cá nhân khi tạo người dùng mới là gì?",
+    "opts": [
+      "/etc/profile.d/",
+      "/etc/skel/",
+      "/etc/default/",
+      "/var/skel/"
+    ],
+    "ans": 1,
+    "exp": "/etc/skel/ chứa các tập tin dot khởi đầu mặc định khi tạo home directory mới."
+  },
+  {
+    "id": "slide-14",
+    "origId": 14,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "003-Accounts",
+    "q": "Tại sao KHÔNG nên chạy lệnh \"chown tyler ~tyler/.*\" khi phân quyền lại các tập tin ẩn trong thư mục cá nhân của người dùng tyler?",
+    "opts": [
+      "Vì chown chỉ dùng cho thư mục chứ không dùng cho tập tin",
+      "Vì các tập tin ẩn luôn thuộc quyền sở hữu của root",
+      "Vì .* khớp cả với \"..\" (thư mục cha), làm đổi chủ sở hữu nhầm sang thư mục cha",
+      "Lệnh chown không hỗ trợ ký tự đại diện *"
+    ],
+    "ans": 2,
+    "exp": "Nên dùng mẫu .[a-zA-Z]* thay vì .* để tránh khớp với thư mục cha \"..\"."
+  },
+  {
+    "id": "slide-15",
+    "origId": 15,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "003-Accounts",
+    "q": "Lệnh nào sau đây được dùng để khóa và chỉnh sửa an toàn tập tin /etc/sudoers đồng thời kiểm tra lỗi cú pháp?",
+    "opts": [
+      "visudo",
+      "chsh",
+      "sudoedit -a",
+      "vipw"
+    ],
+    "ans": 0,
+    "exp": "visudo khóa tập tin /etc/sudoers và kiểm tra cú pháp trước khi lưu; vipw dùng cho /etc/passwd và /etc/shadow."
+  },
+  {
+    "id": "slide-16",
+    "origId": 16,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "003-Accounts",
+    "q": "Phát biểu nào sau đây về sự khác biệt giữa lệnh \"su\" và \"sudo\" là ĐÚNG?",
+    "opts": [
+      "su lưu mật khẩu đệm (cache) trong 5 phút, còn sudo thì không",
+      "sudo yêu cầu nhập mật khẩu của chính người dùng và mặc định lưu đệm trong 5 phút",
+      "su không bao giờ ghi nhật ký (log) khi người dùng chuyển sang root",
+      "sudo yêu cầu nhập mật khẩu của root, còn su yêu cầu mật khẩu của chính người dùng"
+    ],
+    "ans": 1,
+    "exp": "sudo xác thực bằng mật khẩu của chính người gọi và cache trong 5 phút; su yêu cầu mật khẩu của tài khoản đích (root)."
+  },
+  {
+    "id": "slide-17",
+    "origId": 17,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "003-Accounts",
+    "q": "Các cổng mạng đặc quyền (privileged network ports) trên Linux chỉ cho phép tiến trình có quyền root (EUID 0) mở là các cổng nào?",
+    "opts": [
+      "Các cổng <= 1024",
+      "Các cổng từ 1025 đến 49151",
+      "Tất cả các cổng TCP/UDP",
+      "Các cổng <= 512"
+    ],
+    "ans": 0,
+    "exp": "Chỉ tiến trình có effective UID 0 (root) mới được phép mở các cổng đặc quyền <= 1024."
+  },
+  {
+    "id": "slide-18",
+    "origId": 18,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "004-Installation",
+    "q": "Vai trò chính của siêu tiến trình (super-daemon) inetd / xinetd trên hệ thống Linux là gì?",
+    "opts": [
+      "Quản lý việc phân vùng ổ đĩa cứng khi khởi động",
+      "Lắng nghe các cổng mạng và chỉ khởi chạy dịch vụ con khi có yêu cầu kết nối đến",
+      "Theo dõi nhiệt độ và tốc độ quạt của máy chủ",
+      "Biên dịch mã nguồn nhân Linux tự động"
+    ],
+    "ans": 1,
+    "exp": "inetd/xinetd lắng nghe thay các daemon ít dùng và chỉ spawn daemon khi có request tới để tiết kiệm tài nguyên."
+  },
+  {
+    "id": "slide-19",
+    "origId": 19,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "004-Installation",
+    "q": "Cặp cổng TCP tiêu chuẩn của dịch vụ FTP (ftp-data và ftp) và Telnet trong tập tin /etc/services lần lượt là?",
+    "opts": [
+      "21/22 và 25",
+      "22/23 và 80",
+      "20/21 và 23",
+      "20/21 và 22"
+    ],
+    "ans": 2,
+    "exp": "ftp-data: 20/tcp, ftp: 21/tcp, ssh: 22/tcp, telnet: 23/tcp, smtp: 25/tcp,udp.\nFTP dùng 2 cổng: 20 (truyền dữ liệu - ftp-data) và 21 (điều khiển - ftp). SSH = 22, Telnet = 23, SMTP = 25."
+  },
+  {
+    "id": "slide-20",
+    "origId": 20,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "004-Installation",
+    "q": "Web proxy / cache (như Squid) thường sử dụng tiêu đề HTTP nào để kiểm tra xem nội dung trên máy chủ gốc có thay đổi mới hay chưa?",
+    "opts": [
+      "If-modified-since",
+      "Accept-Language",
+      "Keep-Alive",
+      "Content-Encoding"
+    ],
+    "ans": 0,
+    "exp": "Web cache gửi header If-modified-since để kiểm tra độ tươi (freshness) của trang đã lưu cache."
+  },
+  {
+    "id": "slide-21",
+    "origId": 21,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "004-Installation",
+    "q": "Tùy chọn nào của lệnh rpm dùng để gỡ bỏ (xóa) một gói phần mềm đã cài đặt trên hệ thống Red Hat/CentOS?",
+    "opts": [
+      "rpm --delete hoặc -d",
+      "rpm --query hoặc -q",
+      "rpm --erase hoặc -e",
+      "rpm --remove hoặc -r"
+    ],
+    "ans": 2,
+    "exp": "rpm hỗ trợ --install (-i), --upgrade (-U), --erase (-e), --query (-q).\nVí dụ: 'rpm -e tên_gói' để gỡ cài đặt; 'rpm -qa' để liệt kê tất cả gói đã cài."
+  },
+  {
+    "id": "slide-22",
+    "origId": 22,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "004-Installation",
+    "q": "Cải tiến quan trọng nhất của YUM (Yellowdog Updater Modified) so với công cụ YUP trước đó là gì?",
+    "opts": [
+      "Tách riêng thông tin tiêu đề (headers) khỏi các tập tin RPM để xử lý phụ thuộc nhanh hơn",
+      "Bỏ hoàn toàn việc kiểm tra gói phụ thuộc (dependencies)",
+      "Cho phép cài đặt phần mềm không cần kết nối mạng",
+      "Chuyển đổi trực tiếp gói .deb sang .rpm"
+    ],
+    "ans": 0,
+    "exp": "YUM tách headers ra khỏi các tập tin RPM để tải về và phân tích dependency hiệu quả hơn."
+  },
+  {
+    "id": "slide-23",
+    "origId": 23,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "004-Installation",
+    "q": "Trong quy trình bảo trì định kỳ (maintenance window), vai trò của \"Flight director\" là gì?",
+    "opts": [
+      "Người kiểm toán độc lập chỉ tham gia sau khi bảo trì kết thúc",
+      "Người trực tổng đài duy nhất tiếp nhận phàn nàn của khách hàng",
+      "Nhà cung cấp phần cứng bên ngoài thực hiện thay ổ đĩa",
+      "Một người chịu trách nhiệm chính: điều phối lịch, thông báo, giám sát tiến độ, kiểm thử và quyết định quay lui (back-out)"
+    ],
+    "ans": 3,
+    "exp": "Flight director là đầu mối chịu trách nhiệm duy nhất trong suốt cửa sổ bảo trì."
+  },
+  {
+    "id": "slide-24",
+    "origId": 24,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "005-Booting",
+    "q": "Trong 7 bước khởi động (bootstrapping) của hệ thống UNIX/Linux, thứ tự đúng ngay sau bước nạp và khởi tạo nhân (kernel) là gì?",
+    "opts": [
+      "Khởi chạy getty → Tạo tiến trình init → Dò thiết bị",
+      "Can thiệp của người vận hành → Dò thiết bị → Chế độ đơn người dùng",
+      "Thực thi script khởi động → Dò thiết bị → Chế độ đa người dùng",
+      "Dò và cấu hình thiết bị → Tạo các tiến trình hệ thống tự phát (spontaneous processes)"
+    ],
+    "ans": 3,
+    "exp": "7 bước: (1) ROM/BIOS → (2) Nạp/khởi tạo kernel → (3) Dò/cấu hình thiết bị → (4) Tạo spontaneous processes → (5) Operator intervention → (6) Startup scripts → (7) Multiuser."
+  },
+  {
+    "id": "slide-25",
+    "origId": 25,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "005-Booting",
+    "q": "Ưu điểm nổi bật của bộ nạp khởi động GRUB so với LILO cũ trên Linux là gì?",
+    "opts": [
+      "Không cần phân vùng /boot hay bảng phân vùng",
+      "Chỉ khởi động được duy nhất hệ điều hành Linux",
+      "Không cần phải chạy lại lệnh cài đặt GRUB sau khi chỉnh sửa tập tin grub.conf",
+      "Lưu trực tiếp nhân hệ điều hành trong bộ nhớ ROM của BIOS"
+    ],
+    "ans": 2,
+    "exp": "Khác với LILO, GRUB đọc trực tiếp hệ thống tập tin nên không phải chạy lại lệnh sau khi sửa grub.conf."
+  },
+  {
+    "id": "slide-26",
+    "origId": 26,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "005-Booting",
+    "q": "Tiến trình hệ thống tự phát (spontaneous system process) nào luôn có mã số PID = 1 trên hệ thống Linux/CentOS 6?",
+    "opts": [
+      "getty",
+      "kswapd",
+      "init",
+      "kflushd"
+    ],
+    "ans": 2,
+    "exp": "init luôn có PID là 1; các tiến trình kernel như kflushd, kupdate, kpiod, kswapd phụ trách quản lý bộ nhớ/I/O."
+  },
+  {
+    "id": "slide-27",
+    "origId": 27,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "005-Booting",
+    "q": "Trong thư mục /etc/rc.d/rc3.d/, các liên kết tượng trưng (symlink) bắt đầu bằng ký tự \"S\" và \"K\" có ý nghĩa gì?",
+    "opts": [
+      "S là Start (khởi động dịch vụ), K là Kill (dừng dịch vụ) khi vào runlevel tương ứng",
+      "S là Safe mode, K là Keep running",
+      "S là System, K là Kernel",
+      "S là Slave, K là Key"
+    ],
+    "ans": 0,
+    "exp": "Ví dụ S99sshd: bắt đầu (Start) dịch vụ sshd với thứ tự ưu tiên 99; Kxx dùng để dừng (Kill)."
+  },
+  {
+    "id": "slide-28",
+    "origId": 28,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "005-Booting",
+    "q": "Trên Red Hat/CentOS 6, runlevel 5 và runlevel 6 tương ứng với các trạng thái nào sau đây?",
+    "opts": [
+      "Runlevel 5: Tắt máy; Runlevel 6: Chế độ đơn người dùng",
+      "Runlevel 5: Bảo trì mạng; Runlevel 6: Chế độ đồ họa",
+      "Runlevel 5: Đa người dùng có giao diện đồ họa X-windows; Runlevel 6: Khởi động lại (Reboot)",
+      "Runlevel 5: Đa người dùng dòng lệnh; Runlevel 6: Tắt máy"
+    ],
+    "ans": 2,
+    "exp": "0: shutdown, 1/S: single-user, 3: networked multi-user (text), 5: multi-user + X-windows, 6: reboot.\nNhớ nhanh bộ runlevel hay thi: 0 = Tắt máy, 1 = Bảo trì (root), 3 = Dòng lệnh có mạng, 5 = Đồ họa, 6 = Khởi động lại."
+  },
+  {
+    "id": "slide-29",
+    "origId": 29,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "005-Booting",
+    "q": "Lệnh nào sau đây vừa thực hiện tắt hệ thống an toàn (sync, dừng tiến trình), vừa ra tín hiệu cho mạch quản lý nguồn cắt hẳn điện máy tính?",
+    "opts": [
+      "poweroff",
+      "halt",
+      "reboot",
+      "telinit 3"
+    ],
+    "ans": 0,
+    "exp": "poweroff giống halt nhưng gửi thêm lệnh power management để ngắt điện."
+  },
+  {
+    "id": "slide-30",
+    "origId": 30,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "006-Disks",
+    "q": "Chuẩn giao tiếp đĩa cứng nào có giới hạn chiều dài cáp rất ngắn (chỉ 18 inch) và trước ATA-2 bị giới hạn dung lượng BIOS là 504MB?",
+    "opts": [
+      "IDE / ATA / PATA",
+      "SATA",
+      "Fibre Channel",
+      "Wide Ultra3 SCSI"
+    ],
+    "ans": 0,
+    "exp": "Cáp IDE/PATA dài tối đa 18 inch; ATA-2 bổ sung DMA và LBA để vượt giới hạn 504MB của BIOS."
+  },
+  {
+    "id": "slide-31",
+    "origId": 31,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "006-Disks",
+    "q": "Trong quản lý ổ đĩa bằng LVM (Linux Logical Volume Manager), thứ tự trừu tượng từ tầng vật lý lên đến tầng hệ thống tập tin là gì?",
+    "opts": [
+      "Physical Volume (PV) → Volume Group (VG) → Logical Volume (LV) → Filesystem",
+      "Physical Volume (PV) → Logical Volume (LV) → Volume Group (VG) → Filesystem",
+      "Volume Group (VG) → Physical Volume (PV) → Logical Volume (LV) → Filesystem",
+      "Logical Volume (LV) → Volume Group (VG) → Physical Volume (PV) → Filesystem"
+    ],
+    "ans": 0,
+    "exp": "LVM ghép các PV thành VG, sau đó chia nhỏ VG thành các LV để định dạng filesystem."
+  },
+  {
+    "id": "slide-32",
+    "origId": 32,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "006-Disks",
+    "q": "Khi lệnh \"umount\" báo lỗi vì hệ thống tập tin đang bận (busy), lệnh nào giúp liệt kê các tiến trình đang sử dụng tập tin/thư mục trên phân vùng đó?",
+    "opts": [
+      "/sbin/mknod",
+      "/sbin/hdparm",
+      "/sbin/mkswap",
+      "/sbin/fuser"
+    ],
+    "ans": 3,
+    "exp": "fuser hiển thị tiến trình đang giữ filesystem busy với các ký hiệu: f (open file), c (cwd), e (executing), r (root dir), m (mmap)."
+  },
+  {
+    "id": "slide-33",
+    "origId": 33,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "006-Disks",
+    "q": "Khi lệnh \"fsck\" sửa lỗi hệ thống tập tin ext2/ext3/ext4, các tập tin không thể khôi phục đúng vị trí ban đầu sẽ được đặt vào thư mục nào?",
+    "opts": [
+      "/var/tmp",
+      "/dev/null",
+      "/tmp",
+      "lost+found"
+    ],
+    "ans": 3,
+    "exp": "fsck chuyển các inode/tập tin mồ côi không sửa được tên/vị trí vào thư mục lost+found của phân vùng."
+  },
+  {
+    "id": "slide-34",
+    "origId": 34,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "006-Disks",
+    "q": "Theo chuẩn FHS (Filesystem Hierarchy Standard), sự khác biệt chính giữa thư mục /tmp và /var/tmp là gì?",
+    "opts": [
+      "Không có sự khác biệt nào giữa hai thư mục này",
+      "/var/tmp nằm trên RAM, còn /tmp nằm trên ổ cứng",
+      "/tmp thường được xóa khi khởi động lại, còn /var/tmp được giữ lại qua các lần khởi động lại",
+      "/tmp chỉ dành cho root, còn /var/tmp dành cho mọi người dùng"
+    ],
+    "ans": 2,
+    "exp": "/tmp được dọn sạch khi reboot; /var/tmp lưu các tập tin tạm cần tồn tại qua lần reboot."
+  },
+  {
+    "id": "slide-35",
+    "origId": 35,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "006-Disks",
+    "q": "Ký tự đầu tiên trong kết quả lệnh \"ls -ld\" nào sau đây biểu thị một liên kết tượng trưng (symbolic/soft link) và một tập tin đường ống có tên (named pipe/FIFO)?",
+    "opts": [
+      "\"s\" và \"p\"",
+      "\"c\" và \"b\"",
+      "\"l\" và \"s\"",
+      "\"l\" và \"p\""
+    ],
+    "ans": 3,
+    "exp": "7 loại tập tin: - (regular), d (directory), c (char device), b (block device), s (socket), p (named pipe/FIFO), l (symbolic link).\nTrên kết quả 'ls -ld': ký tự đầu tiên là loại tập tin (l = link, p = pipe, s = socket, d = thư mục, - = file thường)."
+  },
+  {
+    "id": "slide-36",
+    "origId": 36,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "006-Disks",
+    "q": "Trong 12 bit chế độ (mode bits) của tập tin/thư mục Linux, giá trị bát phân 1000 (sticky bit) gắn trên thư mục /tmp có tác dụng gì?",
+    "opts": [
+      "Tự động gán nhóm sở hữu của thư mục cho tập tin mới tạo",
+      "Cho phép mọi người dùng chạy chương trình với quyền root",
+      "Chỉ chủ sở hữu tập tin, chủ sở hữu thư mục hoặc root mới được xóa/đổi tên tập tin bên trong",
+      "Khóa toàn bộ thư mục ở chế độ chỉ đọc"
+    ],
+    "ans": 2,
+    "exp": "4000 = setuid, 2000 = setgid, 1000 = sticky bit (trên thư mục dùng chung như /tmp ngăn người dùng xóa tập tin của nhau).\nVí dụ quyền /tmp là drwxrwxrwt (1777): chữ 't' ở cuối biểu thị sticky bit, ai cũng tạo file được nhưng chỉ chủ file/chủ thư mục/root mới xóa được."
+  },
+  {
+    "id": "slide-37",
+    "origId": 37,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "007-Processes",
+    "q": "Khi một tiến trình gọi lời gọi hệ thống fork(2) để tạo tiến trình con, giá trị trả về của fork(2) cho tiến trình cha và tiến trình con lần lượt là gì?",
+    "opts": [
+      "Cha nhận 0; con nhận PID của cha",
+      "Cha nhận 1; con nhận -1",
+      "Cha nhận PID của tiến trình con; con nhận 0",
+      "Cả cha và con đều nhận PID của tiến trình con"
+    ],
+    "ans": 2,
+    "exp": "fork() trả về PID của con cho tiến trình cha, và trả về 0 cho tiến trình con."
+  },
+  {
+    "id": "slide-38",
+    "origId": 38,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "007-Processes",
+    "q": "Hai tín hiệu (signal) nào sau đây KHÔNG thể bị bắt (catch) và KHÔNG thể bị chặn (block) bởi tiến trình vì do hệ điều hành xử lý trực tiếp?",
+    "opts": [
+      "KILL (9) và STOP",
+      "INT và QUIT",
+      "SEGV (11) và TSTP",
+      "HUP và TERM"
+    ],
+    "ans": 0,
+    "exp": "KILL (9) và STOP không bao giờ có thể bị catch hoặc block bởi tiến trình."
+  },
+  {
+    "id": "slide-39",
+    "origId": 39,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "007-Processes",
+    "q": "Sự khác biệt chính giữa tín hiệu SIGTERM (15) và SIGKILL (9) khi kết thúc tiến trình là gì?",
+    "opts": [
+      "SIGTERM chỉ root mới gửi được, còn SIGKILL ai cũng gửi được",
+      "SIGKILL có thể bị tiến trình bỏ qua nếu đặt signal handler",
+      "SIGTERM là yêu cầu lịch sự cho phép tiến trình dọn dẹp trước khi thoát; SIGKILL buộc hệ điều hành chấm dứt ngay lập tức",
+      "SIGTERM tạo ra tập tin core dump, còn SIGKILL thì không"
+    ],
+    "ans": 2,
+    "exp": "kill mặc định gửi TERM (15) để tiến trình tự cleanup; kill -9 (KILL) kết thúc cưỡng bức."
+  },
+  {
+    "id": "slide-40",
+    "origId": 40,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "007-Processes",
+    "q": "Dải giá trị niceness (mức độ nhường CPU) của tiến trình trên Linux là bao nhiêu và ai có quyền giảm giá trị niceness (tăng độ ưu tiên)?",
+    "opts": [
+      "Từ -20 (ưu tiên cao nhất) đến +19 (ưu tiên thấp nhất); chỉ root mới giảm được niceness",
+      "Từ -19 đến +20; người dùng thường được giảm tối đa 5 đơn vị",
+      "Từ 1 đến 40; chỉ root mới tăng được niceness",
+      "Từ 0 đến 100; mọi người dùng đều giảm được"
+    ],
+    "ans": 0,
+    "exp": "Mặc định niceness = 0; người dùng thường chỉ có thể tăng niceness (giảm ưu tiên), chỉ root mới giảm được."
+  },
+  {
+    "id": "slide-41",
+    "origId": 41,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "007-Processes",
+    "q": "Công cụ /usr/bin/top mặc định tự động cập nhật danh sách tiến trình sau mỗi bao nhiêu giây?",
+    "opts": [
+      "1 giây",
+      "2 giây",
+      "5 giây",
+      "10 giây"
+    ],
+    "ans": 2,
+    "exp": "Theo slide 007-Processes, lệnh top tự động refresh mỗi 5 giây."
+  },
+  {
+    "id": "slide-42",
+    "origId": 42,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "007-Processes",
+    "q": "Sự khác biệt quan trọng giữa \"cron\" và \"anacron\" trong việc lập lịch chạy tác vụ định kỳ là gì?",
+    "opts": [
+      "anacron chỉ chạy được cho người dùng thường, không chạy cho root",
+      "anacron kiểm tra mỗi phút, còn cron kiểm tra mỗi ngày",
+      "cron chỉ lưu cấu hình trong /etc/anacrontab",
+      "cron bỏ qua các tác vụ bị lỡ khi máy tắt; anacron ghi nhớ lần chạy cuối và chạy bù các tác vụ bị lỡ"
+    ],
+    "ans": 3,
+    "exp": "cron không bù thời gian downtime; anacron hoạt động theo ngày và chạy bù những tác vụ bị bỏ lỡ."
+  },
+  {
+    "id": "slide-43",
+    "origId": 43,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "007-Processes",
+    "q": "Trong tập tin crontab chuẩn, trường thứ 5 (day of week) nhận các giá trị nào để biểu thị ngày Chủ nhật?",
+    "opts": [
+      "Nhận giá trị 1",
+      "Nhận cả 0 hoặc 7",
+      "Chỉ nhận giá trị 7",
+      "Chỉ nhận giá trị 0"
+    ],
+    "ans": 1,
+    "exp": "Cấu trúc crontab: minute(0-59) hour(0-23) dom(1-31) month(1-12) dow(0-7; Chủ nhật = 0 hoặc 7).\nThứ tự 5 trường trong crontab: Phút (0-59) | Giờ (0-23) | Ngày (1-31) | Tháng (1-12) | Thứ (0-7, trong đó 0 và 7 đều là Chủ nhật)."
+  },
+  {
+    "id": "slide-44",
+    "origId": 44,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "008-Monitoring",
+    "q": "Sự khác biệt giữa \"giám sát khả dụng\" (availability monitoring) và \"giám sát năng lực\" (capacity monitoring) là gì?",
+    "opts": [
+      "Khả dụng theo dõi phần cứng; năng lực theo dõi phần mềm",
+      "Không có sự khác biệt, hai khái niệm đồng nghĩa nhau",
+      "Khả dụng chỉ chạy hàng tháng; năng lực chỉ chạy theo thời gian thực",
+      "Khả dụng phát hiện lỗi dừng máy/mạng/ứng dụng; năng lực phát hiện khi hệ thống sắp hoặc đã quá tải"
+    ],
+    "ans": 3,
+    "exp": "Availability monitoring phát hiện failure; Capacity monitoring cảnh báo khi tài nguyên tiệm cận/vượt ngưỡng quá tải."
+  },
+  {
+    "id": "slide-45",
+    "origId": 45,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "008-Monitoring",
+    "q": "Phát biểu nào sau đây về hệ thống cảnh báo (alerting) khi giám sát sự cố là ĐÚNG?",
+    "opts": [
+      "Nên gửi cảnh báo qua email nội bộ của chính máy chủ đang được giám sát",
+      "Cơ chế cảnh báo không nên phụ thuộc vào chính hệ thống đang được theo dõi và phải được kiểm thử",
+      "Không cần kiểm thử cảnh báo vì khi xảy ra lỗi hệ thống sẽ tự gửi",
+      "Chỉ nên cấu hình giám sát chủ động (active monitoring) tự sửa lỗi vì không có rủi ro bảo mật"
+    ],
+    "ans": 1,
+    "exp": "Nếu mạng hoặc máy mail sập mà alerting phụ thuộc vào nó thì quản trị viên sẽ không nhận được cảnh báo."
+  },
+  {
+    "id": "slide-46",
+    "origId": 46,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "008-Monitoring",
+    "q": "Trong thư mục /var/log trên Linux, tập tin nhật ký nhị phân nào có kích thước KHÔNG ĐỔI (constant size) nên không cần xoay vòng (rotate)?",
+    "opts": [
+      "/var/log/maillog",
+      "/var/log/messages",
+      "/var/log/wtmp",
+      "/var/log/lastlog"
+    ],
+    "ans": 3,
+    "exp": "/var/log/lastlog lưu thời điểm đăng nhập cuối của từng UID ở định dạng nhị phân có kích thước cố định; còn wtmp tăng dần nên cần rotate."
+  },
+  {
+    "id": "slide-47",
+    "origId": 47,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "008-Monitoring",
+    "q": "Các ứng dụng sử dụng thư viện syslog/rsyslog gửi thông điệp nhật ký đến tiến trình syslogd thông qua giao diện nào?",
+    "opts": [
+      "UNIX domain socket /dev/log",
+      "Tập tin /etc/rsyslog.conf",
+      "Thư mục /var/spool/syslog",
+      "Cổng TCP 80"
+    ],
+    "ans": 0,
+    "exp": "Apps dùng openlog/syslog ghi vào socket /dev/log; syslogd đọc từ đó và phân phối theo /etc/rsyslog.conf."
+  },
+  {
+    "id": "slide-48",
+    "origId": 48,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "008-Monitoring",
+    "q": "Trong cấu hình /etc/rsyslog.conf, quy tắc \"*.warning;daemon,auth.info @netloghost\" có ý nghĩa gì?",
+    "opts": [
+      "Lưu nhật ký vào thư mục /var/log/netloghost",
+      "Gửi các bản ghi nhật ký đó tới máy chủ log tập trung từ xa có tên netloghost",
+      "Xóa toàn bộ bản ghi từ nguồn netloghost",
+      "Ghi đè trực tiếp lên màn hình console của người dùng tên netloghost"
+    ],
+    "ans": 1,
+    "exp": "Ký tự @ đứng trước tên máy chỉ định gửi thông điệp log sang remote syslog server."
+  },
+  {
+    "id": "slide-49",
+    "origId": 49,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "009-Backups",
+    "q": "Theo quy tắc sao lưu gia tăng (incremental backup) của lệnh dump, một bản sao lưu mức N (level N, với N > 0) sẽ sao lưu những dữ liệu nào?",
+    "opts": [
+      "Các tập tin thay đổi kể từ lần sao lưu gần nhất có mức nhỏ hơn N (< N)",
+      "Các tập tin thay đổi kể từ lần sao lưu mức N gần nhất",
+      "Các tập tin thay đổi trong đúng N ngày gần đây",
+      "Toàn bộ dữ liệu của phân vùng"
+    ],
+    "ans": 0,
+    "exp": "Level 0 = full backup; Level N = mọi thay đổi kể từ lần dump gần nhất có mức < N."
+  },
+  {
+    "id": "slide-50",
+    "origId": 50,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "009-Backups",
+    "q": "Giả sử chuỗi các bản sao lưu lần lượt theo thời gian là: 0, 3, 2, 5, 4, 5. Để khôi phục hệ thống về trạng thái mới nhất (bản 5 cuối cùng), ta cần những bản sao lưu nào?",
+    "opts": [
+      "0, 2, 4, 5 (bản cuối)",
+      "0 và 5 (bản cuối)",
+      "0, 3, 2, 5, 4, 5",
+      "0, 3, 4, 5 (bản cuối)"
+    ],
+    "ans": 0,
+    "exp": "Bản 3 bị bản 2 (<3) thay thế; bản 5 đầu bị bản 4 (<5) thay thế. Do đó chỉ cần 0 → 2 → 4 → 5 (cuối).\nCách suy luận nhanh từ phải sang trái: bắt đầu từ bản mới nhất (5 cuối), tìm lùi lại bản có mức nhỏ hơn (< 5) gần nhất là 4; từ 4 tìm lùi bản < 4 gần nhất là 2; từ 2 tìm lùi bản < 2 là 0. Bỏ qua bản 3 và bản 5 đầu tiên."
+  },
+  {
+    "id": "slide-51",
+    "origId": 51,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "009-Backups",
+    "q": "Hạn chế nào sau đây là của công cụ sao lưu \"dump\" trên Linux/UNIX?",
+    "opts": [
+      "Chỉ sao lưu được các hệ thống tập tin cục bộ (local), không sao lưu trực tiếp được phân vùng gắn qua NFS",
+      "Không bảo toàn được quyền và thời gian sửa đổi của tập tin",
+      "Không xử lý được tập tin thiết bị hoặc tên tập tin quá dài",
+      "Không hỗ trợ sao lưu gia tăng (incremental)"
+    ],
+    "ans": 0,
+    "exp": "dump đọc trực tiếp bảng inode qua thiết bị nên rất mạnh nhưng chỉ làm việc trên local filesystem, từng phân vùng một."
+  },
+  {
+    "id": "slide-52",
+    "origId": 52,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "009-Backups",
+    "q": "So với thời gian sao lưu (backup), thời gian phục hồi dữ liệu (restore) thực tế thường như thế nào?",
+    "opts": [
+      "Chậm hơn từ 5 đến 15 lần",
+      "Tương đương nhau",
+      "Luôn cố định dưới 1 giờ",
+      "Nhanh hơn từ 2 đến 5 lần"
+    ],
+    "ans": 0,
+    "exp": "Slide 009-Backups nêu rõ hiệu năng restore thường chậm hơn backup từ 5 đến 15 lần."
+  },
+  {
+    "id": "slide-53",
+    "origId": 53,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "009-Backups",
+    "q": "Hệ thống sao lưu mạng mã nguồn mở nào hoạt động như một lớp bao bọc (wrapper) quanh dump và restore, tự ghi tiêu đề băng từ và tự động điều phối lịch sao lưu?",
+    "opts": [
+      "Squid",
+      "AMANDA",
+      "Samba",
+      "SaltStack"
+    ],
+    "ans": 1,
+    "exp": "AMANDA = Advanced Maryland Automatic Network Disk Archiver."
+  },
+  {
+    "id": "slide-54",
+    "origId": 54,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "009-Backups",
+    "q": "Loại thiết bị tự động hóa nhiều băng từ nào có quy mô lớn, hỗ trợ nhiều ổ băng từ cùng lúc và sử dụng cánh tay robot (robotic arm)?",
+    "opts": [
+      "Stacker",
+      "Tape library",
+      "Single tape drive",
+      "Jukebox"
+    ],
+    "ans": 1,
+    "exp": "Stacker (1 drive), Jukebox (tự đổi đĩa/băng giữa nhóm drive), Tape library (cỡ lớn, nhiều drive, có robotic arm)."
+  },
+  {
+    "id": "slide-55",
+    "origId": 55,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "010-NetworkArchitecture",
+    "q": "Phát biểu nào sau đây phân biệt ĐÚNG giữa Hub, Switch và Router?",
+    "opts": [
+      "Router không thể kết nối hai công nghệ mạng LAN/WAN khác nhau",
+      "Switch hoạt động ở tầng Physical và luôn chuyển tiếp khung dữ liệu tới tất cả các cổng",
+      "Hub hoạt động ở tầng Data Link và tách riêng từng miền xung đột (collision domain)",
+      "Hub tạo một miền xung đột chung; Switch học địa chỉ MAC và tách riêng miền xung đột; Router kết nối các mạng IP khác nhau"
+    ],
+    "ans": 3,
+    "exp": "Hub (Physical, single collision domain), Switch (Link, MAC learning, separate collision domains), Router (IP/Network layer)."
+  },
+  {
+    "id": "slide-56",
+    "origId": 56,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "010-NetworkArchitecture",
+    "q": "Lệnh nào sau đây hiển thị bảng định tuyến (routing table) của nhân Linux dưới dạng địa chỉ IP số (không phân giải tên miền)?",
+    "opts": [
+      "netstat -rn",
+      "traceroute -r",
+      "ping -n",
+      "arp -a"
+    ],
+    "ans": 0,
+    "exp": "netstat -rn hiển thị các cột Destination, Gateway, Genmask, Iface dưới dạng số.\nCờ '-r' hiển thị routing table; cờ '-n' hiển thị địa chỉ IP dạng số thay vì phân giải tên miền (nhanh hơn nhiều)."
+  },
+  {
+    "id": "slide-57",
+    "origId": 57,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "010-NetworkArchitecture",
+    "q": "Cặp tiến trình định tuyến động (dynamic routing daemon) nào sau đây được slide đánh giá là ĐÃ LỖI THỜI (obsolete)?",
+    "opts": [
+      "named và dhcpd",
+      "smbd và nmbd",
+      "routed và gated",
+      "quagga và xorp"
+    ],
+    "ans": 2,
+    "exp": "Slide 010-NetworkArchitecture nêu rõ: routed và gated đã lỗi thời; dùng quagga và xorp thay thế."
+  },
+  {
+    "id": "slide-58",
+    "origId": 58,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "010-NetworkArchitecture",
+    "q": "Lệnh \"traceroute\" xác định chuỗi các bộ định tuyến (gateway) mà gói tin đi qua dựa trên cơ chế nào?",
+    "opts": [
+      "Tăng dần giá trị TTL (Time To Live) trong các gói tin gửi đi",
+      "Truy vấn bản ghi SOA từ máy chủ DNS gốc",
+      "Đọc trực tiếp bảng định tuyến của từng router qua SSH",
+      "Phát quảng bá (broadcast) ARP ra toàn Internet"
+    ],
+    "ans": 0,
+    "exp": "traceroute tăng dần TTL = 1, 2, 3... để các router dọc đường trả thông báo hết hạn; cờ -n bỏ qua phân giải DNS."
+  },
+  {
+    "id": "slide-59",
+    "origId": 59,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "010-NetworkArchitecture",
+    "q": "Tại sao các công cụ bắt gói tin (packet sniffer) như tcpdump hoặc wireshark lại kém hữu ích hơn khi giám sát lưu lượng máy khác trong môi trường mạng dùng Switch?",
+    "opts": [
+      "Vì tcpdump chỉ hoạt động trên mạng không dây",
+      "Vì Switch mã hóa toàn bộ gói tin IP bằng AES",
+      "Vì Switch chỉ chuyển tiếp gói tin đến cổng đích tương ứng với địa chỉ MAC nên NIC của máy khác không thấy lưu lượng đó",
+      "Vì Switch chặn toàn bộ giao thức TCP"
+    ],
+    "ans": 2,
+    "exp": "Khác với Hub gửi mọi khung ra tất cả các cổng, Switch chuyển tiếp có chọn lọc theo địa chỉ MAC."
+  },
+  {
+    "id": "slide-60",
+    "origId": 60,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "011-Networking",
+    "q": "Trong quá trình đóng gói dữ liệu (encapsulation) của chồng giao thức TCP/IP, kích thước phần tiêu đề (header) mà UDP và IPv4 thêm vào lần lượt là bao nhiêu?",
+    "opts": [
+      "UDP: 18 byte; IPv4: 20 byte",
+      "UDP: 20 byte; IPv4: 8 byte",
+      "UDP: 8 byte; IPv4: 20 byte",
+      "UDP: 8 byte; IPv4: 18 byte"
+    ],
+    "ans": 2,
+    "exp": "UDP header = 8 bytes, IPv4 header = 20 bytes, Ethernet frame overhead = 18 bytes.\nTổng overhead tiêu đề khi đóng gói qua Ethernet: Ethernet (18B) + IPv4 (20B) + UDP (8B) = 46 bytes (TCP header là 20B)."
+  },
+  {
+    "id": "slide-61",
+    "origId": 61,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "011-Networking",
+    "q": "Dải byte đầu tiên nào của địa chỉ IPv4 thuộc lớp D (dành cho địa chỉ Multicast)?",
+    "opts": [
+      "192 – 223",
+      "128 – 191",
+      "224 – 239",
+      "240 – 255"
+    ],
+    "ans": 2,
+    "exp": "A: 1–126, B: 128–191, C: 192–223, D (Multicast): 224–239, E (Experimental): 240–255.\nCách nhận biết theo bit đầu: Lớp A (0..., 1-126), Lớp B (10..., 128-191), Lớp C (110..., 192-223), Lớp D (1110..., 224-239), Lớp E (1111..., 240-255)."
+  },
+  {
+    "id": "slide-62",
+    "origId": 62,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "011-Networking",
+    "q": "Dải địa chỉ IPv4 riêng (private / unroutable) nào sau đây thuộc lớp B theo chuẩn RFC?",
+    "opts": [
+      "172.0.0.0/8",
+      "10.0.0.0/8",
+      "192.168.0.0/16",
+      "172.16.0.0/12 (172.16.0.0 – 172.31.255.255)"
+    ],
+    "ans": 3,
+    "exp": "3 dải IPv4 private: 10.0.0.0/8, 172.16.0.0/12 (172.16–172.31), và 192.168.0.0/16.\nLưu ý 172.16.0.0/12 có mặt nạ 255.240.0.0, trải dài từ 172.16.0.0 đến 172.31.255.255 (16 mạng lớp B liên tiếp), KHÔNG phải 172.0.0.0/8."
+  },
+  {
+    "id": "slide-63",
+    "origId": 63,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "011-Networking",
+    "q": "Gộp (aggregate) hai mạng 192.200.254.0/24 và 192.200.255.0/24 bằng kỹ thuật CIDR sẽ thu được mạng nào?",
+    "opts": [
+      "192.200.254.0/25",
+      "192.200.254.0/23",
+      "192.200.0.0/16",
+      "192.200.255.0/23"
+    ],
+    "ans": 1,
+    "exp": "254 (11111110) và 255 (11111111) giống nhau 7 bit đầu trong octet thứ 3 → 8+8+7 = /23.\nViết nhị phân octet thứ 3: 254 = 11111110, 255 = 11111111 → trùng 7 bit đầu. Cộng 16 bit ở 2 octet đầu + 7 bit = /23, địa chỉ mạng là 192.200.254.0/23."
+  },
+  {
+    "id": "slide-64",
+    "origId": 64,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "011-Networking",
+    "q": "Trong giao thức ARP (Address Resolution Protocol), gói tin yêu cầu (request) và gói tin phản hồi (reply) được gửi theo hình thức nào trên mạng LAN?",
+    "opts": [
+      "Request: broadcast; Reply: unicast",
+      "Request: unicast; Reply: broadcast",
+      "Cả hai đều gửi unicast",
+      "Cả hai đều gửi multicast"
+    ],
+    "ans": 0,
+    "exp": "Máy hỏi broadcast \"ai có IP X?\", máy chủ sở hữu IP trả lời unicast địa chỉ MAC của mình."
+  },
+  {
+    "id": "slide-65",
+    "origId": 65,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "011-Networking",
+    "q": "Trong giao thức DHCP, máy khách (client) sẽ gửi yêu cầu gia hạn địa chỉ IP (renew lease) khi nào?",
+    "opts": [
+      "Khi máy chủ DHCP tắt nguồn",
+      "Ngay sau khi vừa nhận được IP 5 phút",
+      "Chỉ sau khi thời hạn thuê đã hết hẳn",
+      "Khi thời hạn thuê (lease) đã trôi qua được một nửa (half over)"
+    ],
+    "ans": 3,
+    "exp": "Theo slide 011-Networking, client gửi yêu cầu gia hạn khi lease còn lại 1/2 thời gian."
+  },
+  {
+    "id": "slide-66",
+    "origId": 66,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "012-DNS",
+    "q": "Hiện có tất cả bao nhiêu máy chủ tên miền gốc (root servers) mà mọi máy chủ DNS đều phải biết (từ a.root-servers.net đến ...)?",
+    "opts": [
+      "13 máy chủ",
+      "7 máy chủ",
+      "10 máy chủ",
+      "26 máy chủ"
+    ],
+    "ans": 0,
+    "exp": "Có 13 root servers (a.root-servers.net đến m.root-servers.net)."
+  },
+  {
+    "id": "slide-67",
+    "origId": 67,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "012-DNS",
+    "q": "Để thực hiện tra cứu ngược (reverse lookup) cho địa chỉ IP 15.16.192.152 trong DNS, tên miền chuẩn dưới nhánh in-addr.arpa là gì?",
+    "opts": [
+      "15.16.192.152.in-addr.arpa",
+      "152.192.16.15.in-addr.arpa",
+      "192.152.15.16.in-addr.arpa",
+      "152.16.192.15.in-addr.arpa"
+    ],
+    "ans": 1,
+    "exp": "Reverse lookup đảo ngược thứ tự 4 octet và nối thêm .in-addr.arpa.\nVí dụ IP 15.16.192.152 → đảo ngược 4 số thành 152.192.16.15 rồi thêm hậu tố .in-addr.arpa."
+  },
+  {
+    "id": "slide-68",
+    "origId": 68,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "012-DNS",
+    "q": "Trong bản ghi tài nguyên DNS (Resource Record), nếu quên dấu chấm (.) ở cuối một tên miền tuyệt đối (ví dụ viết \"www.example.com\" thay vì \"www.example.com.\") trong zone example.com, điều gì sẽ xảy ra?",
+    "opts": [
+      "Không có ảnh hưởng gì vì dấu chấm là tùy chọn",
+      "Máy chủ named sẽ từ chối khởi động",
+      "Bản ghi tự động chuyển thành bản ghi PTR",
+      "Tên miền hiện tại sẽ tự động được nối thêm vào cuối thành \"www.example.com.example.com\""
+    ],
+    "ans": 3,
+    "exp": "Tên tuyệt đối bắt buộc kết thúc bằng dấu chấm; tên tương đối sẽ được BIND tự ghép thêm tên domain.\nDấu chấm '.' ở cuối đại diện cho root domain; nếu thiếu, phần mềm DNS (BIND) mặc định hiểu là tên tương đối trong zone hiện tại."
+  },
+  {
+    "id": "slide-69",
+    "origId": 69,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "012-DNS",
+    "q": "Trong bản ghi SOA (Start of Authority) của DNS, trường \"minimum\" được sử dụng để làm gì?",
+    "opts": [
+      "Thời gian TTL lưu cache cho các câu trả lời phủ định (negative answers)",
+      "Số lượng máy chủ slave tối thiểu phải có",
+      "Số lượng tên miền phụ tối thiểu trong zone",
+      "Thời gian tối thiểu giữa hai lần cập nhật serial number"
+    ],
+    "ans": 0,
+    "exp": "Các trường SOA: serial, refresh (tần suất slave hỏi master), retry, expire, minimum (negative caching TTL)."
+  },
+  {
+    "id": "slide-70",
+    "origId": 70,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "012-DNS",
+    "q": "Phát biểu nào sau đây về bản ghi MX và CNAME trong DNS là ĐÚNG?",
+    "opts": [
+      "Bản ghi NS cho biết trực tiếp máy chủ nào là master và máy chủ nào là slave",
+      "Bản ghi MX có số ưu tiên (preference) càng nhỏ thì càng được ưu tiên; CNAME có thể lồng nhau tối đa 8 cấp trong BIND",
+      "Bản ghi AAAA dùng để ánh xạ tên miền sang địa chỉ IPv4",
+      "Bản ghi MX có số ưu tiên (preference) càng lớn thì càng được ưu tiên"
+    ],
+    "ans": 1,
+    "exp": "MX ưu tiên số nhỏ hơn; CNAME nesting tối đa 8 trong BIND; AAAA là IPv6; bản ghi NS không phân biệt master/slave."
+  },
+  {
+    "id": "slide-71",
+    "origId": 71,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "012-DNS",
+    "q": "Độ dài tối đa của mỗi nhãn (segment giữa các dấu chấm) và toàn bộ tên miền DNS lần lượt là bao nhiêu ký tự?",
+    "opts": [
+      "64 ký tự và 512 ký tự",
+      "128 ký tự và 1024 ký tự",
+      "32 ký tự và 128 ký tự",
+      "63 ký tự và 255 ký tự"
+    ],
+    "ans": 3,
+    "exp": "Mỗi segment tối đa 63 ký tự (khuyến nghị <= 12); tổng tên miền tối đa 255 ký tự; không phân biệt hoa/thường."
+  },
+  {
+    "id": "slide-72",
+    "origId": 72,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "012-DNS",
+    "q": "Tập tin cấu hình DNS phía máy khách (client) chứa các dòng \"search\" và \"nameserver\" trên Linux là tập tin nào?",
+    "opts": [
+      "/etc/named.conf",
+      "/var/named",
+      "/etc/resolv.conf",
+      "/etc/hosts.conf"
+    ],
+    "ans": 2,
+    "exp": "/etc/resolv.conf là cấu hình phía client; /etc/named.conf và /var/named là của máy chủ DNS BIND (named)."
+  },
+  {
+    "id": "slide-73",
+    "origId": 73,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "013-DataCenters",
+    "q": "Dải nhiệt độ và độ ẩm lý tưởng được khuyến nghị cho phòng máy chủ (data center) lần lượt là bao nhiêu?",
+    "opts": [
+      "40–55°F và 10–25%",
+      "80–95°F và 60–80%",
+      "50–65°F và 70–85%",
+      "64–80°F và 30–55%"
+    ],
+    "ans": 3,
+    "exp": "Nhiệt độ 64–80°F; độ ẩm 30–55% (quá cao gây ngưng tụ/chập mạch, quá thấp gây tĩnh điện)."
+  },
+  {
+    "id": "slide-74",
+    "origId": 74,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "013-DataCenters",
+    "q": "Lồng Faraday (Faraday cage) được sử dụng cho các thiết bị quan trọng trong trung tâm dữ liệu nhằm mục đích gì?",
+    "opts": [
+      "Chống cháy nổ bằng khí trơ",
+      "Tăng tốc độ lưu thông gió lạnh dưới sàn nâng",
+      "Chống ngập lụt do thiên tai",
+      "Bảo vệ thiết bị khỏi rò rỉ điện từ và xung điện từ (EMP)"
+    ],
+    "ans": 3,
+    "exp": "Faraday cage ngăn chặn rò rỉ sóng điện từ và bảo vệ thiết bị trước xung điện từ (EMPs)."
+  },
+  {
+    "id": "slide-75",
+    "origId": 75,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "013-DataCenters",
+    "q": "Trong tính toán công suất làm lạnh (HVAC) cho phòng máy chủ, các hệ số quy đổi chuẩn nào sau đây là ĐÚNG?",
+    "opts": [
+      "3.412 BTUH/watt; 300 BTUH/người; 12,000 BTUH/ton",
+      "3.412 BTUH/watt; 1,000 BTUH/người; 6,000 BTUH/ton",
+      "1.000 BTUH/watt; 500 BTUH/người; 10,000 BTUH/ton",
+      "2.500 BTUH/watt; 300 BTUH/người; 12,000 BTUH/ton"
+    ],
+    "ans": 0,
+    "exp": "Công thức chuẩn trong slide 013-DataCenters: 3.412 BTUH/W, 300 BTUH/human, 12,000 BTUH/ton."
+  },
+  {
+    "id": "slide-76",
+    "origId": 76,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "013-DataCenters",
+    "q": "Tại sao KHÔNG nên trải thảm (carpet) hoặc tấm lót linoleum thông thường trong phòng máy chủ?",
+    "opts": [
+      "Vì dễ phát sinh tĩnh điện gây hư hỏng linh kiện điện tử",
+      "Vì cản trở sóng Wi-Fi của máy chủ",
+      "Vì gây khó khăn cho hệ thống báo khói",
+      "Vì làm giảm độ ẩm xuống dưới 0%"
+    ],
+    "ans": 0,
+    "exp": "Thảm và linoleum dễ sinh tĩnh điện (static electricity), rất nguy hiểm cho thiết bị điện tử."
+  },
+  {
+    "id": "slide-77",
+    "origId": 77,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "013-DataCenters",
+    "q": "Một phòng máy có tổng nhiệt lượng cần giải nhiệt là 48,000 BTUH. Nếu áp dụng hệ số an toàn (safety factor) là 1.5 như ví dụ trong slide, công suất làm lạnh cần thiết (tính theo ton) là bao nhiêu?",
+    "opts": [
+      "4.0 tons",
+      "5.0 tons",
+      "7.5 tons",
+      "6.0 tons"
+    ],
+    "ans": 3,
+    "exp": "(48,000 / 12,000) × 1.5 = 4 × 1.5 = 6.0 tons.\nBước tính: 48,000 BTUH / 12,000 (BTUH/ton) = 4.0 tons. Nhân hệ số an toàn 1.5 → 4.0 × 1.5 = 6.0 tons."
+  },
+  {
+    "id": "slide-78",
+    "origId": 78,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "014-Virtualization",
+    "q": "Sự khác biệt chính giữa Máy ảo tiến trình (Process VM) và Máy ảo hệ thống (System VM) là gì?",
+    "opts": [
+      "Không có sự khác biệt giữa hai khái niệm",
+      "Process VM luôn yêu cầu quyền root; System VM thì không",
+      "Process VM chạy nhiều hệ điều hành song song; System VM chỉ chạy một chương trình Java",
+      "Process VM cung cấp môi trường độc lập nền tảng cho một tiến trình/chương trình duy nhất; System VM cung cấp nền tảng đầy đủ cho nhiều hệ điều hành độc lập"
+    ],
+    "ans": 3,
+    "exp": "Process VM (như Java) tồn tại theo vòng đời 1 tiến trình; System VM hỗ trợ nhiều OS cô lập nhau."
+  },
+  {
+    "id": "slide-79",
+    "origId": 79,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "014-Virtualization",
+    "q": "Phát biểu nào sau đây là ĐÚNG về kỹ thuật Cận ảo hóa (Paravirtualization) so với Mô phỏng (Emulation)?",
+    "opts": [
+      "Paravirtualization cung cấp API mức cao giúp hiệu năng tốt hơn nhưng bắt buộc phải chỉnh sửa Guest OS",
+      "Paravirtualization không thể chạy trên Hypervisor loại Native",
+      "Paravirtualization không cần chỉnh sửa hệ điều hành khách (Guest OS)",
+      "Emulation luôn đạt hiệu năng cao hơn Paravirtualization"
+    ],
+    "ans": 0,
+    "exp": "Paravirtualization (như Xen) giảm tương tác Guest–VMM nhờ API nên nhanh hơn, đổi lại Guest OS phải sửa đổi."
+  },
+  {
+    "id": "slide-80",
+    "origId": 80,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "014-Virtualization",
+    "q": "Trong ảo hóa mức hệ điều hành bằng Container (như OpenVZ, Solaris Zones, FreeBSD Jails), ưu điểm và nhược điểm lớn nhất là gì?",
+    "opts": [
+      "Yêu cầu mỗi container phải có card mạng vật lý riêng",
+      "Chạy được nhiều hệ điều hành hoàn toàn khác nhau nhưng chi phí tài nguyên (overhead) trên 50%",
+      "Hiệu năng rất cao, overhead rất thấp (chỉ 1–3%), nhưng chỉ ảo hóa được các bản sao của cùng một hệ điều hành/nhân",
+      "Không thể cô lập tiến trình giữa các container"
+    ],
+    "ans": 2,
+    "exp": "Containers chia sẻ chung kernel: overhead chỉ 1–3% nhưng bắt buộc cùng một loại OS."
+  },
+  {
+    "id": "slide-81",
+    "origId": 81,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "014-Virtualization",
+    "q": "Trong kiến trúc ảo hóa Xen, miền đặc quyền chạy hệ điều hành máy chủ (Host OS) và miền không đặc quyền chạy các máy ảo khách (Guest OS) lần lượt gọi là gì?",
+    "opts": [
+      "DomA và DomB",
+      "Master và Minion",
+      "HostVM và GuestVM",
+      "Dom0 và DomU"
+    ],
+    "ans": 3,
+    "exp": "Xen tải Host OS vào privileged domain Dom0; các Guest OS chạy trong unprivileged domain DomU.\nDom0 (Domain 0) quản lý phần cứng vật lý và điều khiển các DomU (Domain U - máy ảo khách)."
+  },
+  {
+    "id": "slide-82",
+    "origId": 82,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "014-Virtualization",
+    "q": "Mức sử dụng phần cứng trung bình của máy chủ vật lý truyền thống (khi chưa ảo hóa) và khái niệm \"Virtual Appliance\" lần lượt là gì?",
+    "opts": [
+      "80–95%; là một hypervisor miễn phí",
+      "5–15%; là một máy ảo đóng gói sẵn hệ điều hành tối thiểu cùng bộ phần mềm cần thiết (như LAMP, MediaWiki)",
+      "50–70%; là một thiết bị mạng phần cứng chuyên dụng",
+      "1–3%; là một script cài đặt qua SSH"
+    ],
+    "ans": 1,
+    "exp": "Máy chủ vật lý truyền thống thường chỉ tận dụng 5–15% tài nguyên; Virtual Appliance giúp triển khai nhanh kiểu turn-key."
+  },
+  {
+    "id": "slide-83",
+    "origId": 83,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "015-Namespaces",
+    "q": "Sự khác biệt giữa không gian tên phẳng (flat namespace) và không gian tên phân cấp (hierarchical namespace) là gì?",
+    "opts": [
+      "Flat chỉ dùng cho tập tin; Hierarchical chỉ dùng cho tài khoản",
+      "Flat cho phép trùng tên thoải mái; Hierarchical cấm hoàn toàn trùng tên",
+      "Flat không cho phép trùng tên; Hierarchical cho phép các mục trùng tên miễn là nằm ở các nhánh cây khác nhau",
+      "Không có sự khác biệt"
+    ],
+    "ans": 2,
+    "exp": "Flat: không trùng tên. Hierarchical: cho phép trùng tên ở các branch khác nhau."
+  },
+  {
+    "id": "slide-84",
+    "origId": 84,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "015-Namespaces",
+    "q": "Các tên máy chủ như \"dns1\", \"web3\", \"admin\" hay đường dẫn \"/finance\", \"/devel\" thuộc kiểu đặt tên nào sau đây?",
+    "opts": [
+      "No method (ai đến trước đặt trước)",
+      "Thematic (theo chủ đề)",
+      "Formulaic (theo công thức)",
+      "Functional (theo chức năng)"
+    ],
+    "ans": 3,
+    "exp": "Functional đặt theo vai trò/chức năng; Formulaic (pc-0418); Thematic (tên hành tinh, loại cà phê); Descriptive (pl122-ps)."
+  },
+  {
+    "id": "slide-85",
+    "origId": 85,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "015-Namespaces",
+    "q": "Tại sao không nên đặt tên máy chủ kiểu như \"secureserver\", \"sourcecodedb\" hay \"accounting\"?",
+    "opts": [
+      "Vì vi phạm chuẩn không gian tên phẳng",
+      "Vì dài hơn 8 ký tự nên hệ thống DNS không phân giải được",
+      "Vì trùng với tên tài khoản mặc định trên Linux",
+      "Vì gợi ý rõ mục tiêu hấp dẫn cho kẻ tấn công"
+    ],
+    "ans": 3,
+    "exp": "Slide 015-Namespaces khuyến cáo tránh các tên tiết lộ mục tiêu giá trị cao đối với hacker."
+  },
+  {
+    "id": "slide-86",
+    "origId": 86,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "015-Namespaces",
+    "q": "Trong chính sách tái sử dụng tên (reuse policy), loại tài nguyên nào nên có thời gian chờ rất lâu trước khi cấp lại tên cũ đã xóa?",
+    "opts": [
+      "Tên thư mục /tmp",
+      "Tên máy in mới thay thế",
+      "Số thứ tự tạm thời trong bộ đếm",
+      "Tên tài khoản người dùng (user account)"
+    ],
+    "ans": 3,
+    "exp": "Tên máy in có thể tái sử dụng ngay, nhưng tên tài khoản người dùng nên trì hoãn lâu để tránh nhầm lẫn/gửi nhầm email cũ."
+  },
+  {
+    "id": "slide-87",
+    "origId": 87,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "016-NFS",
+    "q": "Hai tiến trình nền (daemon) chính hoạt động phía máy chủ NFS (v2, v3) và tập tin cấu hình các thư mục xuất chia sẻ (export) lần lượt là gì?",
+    "opts": [
+      "smbd, nmbd và /etc/samba/smb.conf",
+      "ypserv, ypbind và /etc/yp.conf",
+      "rpc.mountd, rpc.nfsd và /etc/exports",
+      "nfsstat, showmount và /etc/auto.master"
+    ],
+    "ans": 2,
+    "exp": "rpc.mountd xử lý yêu cầu mount, rpc.nfsd cung cấp dịch vụ tập tin; cấu hình chia sẻ tại /etc/exports và quản lý bằng exportfs."
+  },
+  {
+    "id": "slide-88",
+    "origId": 88,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "016-NFS",
+    "q": "Tùy chọn \"root squashing\" (mặc định bật) trong NFS có tác dụng bảo mật gì?",
+    "opts": [
+      "Cấm toàn bộ người dùng khác ngoài root truy cập thư mục",
+      "Mã hóa toàn bộ dữ liệu truyền qua mạng bằng TLS",
+      "Ánh xạ yêu cầu từ UID 0 (root) ở máy khách thành tài khoản ít quyền nobody ở máy chủ",
+      "Tự động ngắt kết nối khi máy khách rỗi quá 5 phút"
+    ],
+    "ans": 2,
+    "exp": "Mặc định UID 0 từ client bị map sang nobody; no_root_squash tắt tính năng này; all_squash áp dụng cho mọi người dùng."
+  },
+  {
+    "id": "slide-89",
+    "origId": 89,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "016-NFS",
+    "q": "Lệnh nào trên máy khách NFS dùng để xem danh sách các thư mục mà máy chủ NFS có tên \"server1\" đang chia sẻ (export)?",
+    "opts": [
+      "nfsstat server1",
+      "showmount -e server1",
+      "exportfs -l server1",
+      "mount -l server1"
+    ],
+    "ans": 1,
+    "exp": "showmount -e <host> liệt kê exports của host đó; showmount -a liệt kê các client đang mount."
+  },
+  {
+    "id": "slide-90",
+    "origId": 90,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "016-NFS",
+    "q": "Tại sao việc gỡ gắn kết (unmount) rồi gắn kết lại (remount) hệ thống tập tin thực trên máy chủ NFS v2/v3 lại ảnh hưởng đến các máy khách đang mount?",
+    "opts": [
+      "Vì làm thay đổi địa chỉ IP của máy chủ NFS",
+      "Vì rpc.mountd sẽ tự gỡ cài đặt gói NFS",
+      "Vì máy chủ NFS v2/v3 không lưu trạng thái (stateless) và \"magic cookie\" nhận diện thư mục thường sẽ bị thay đổi",
+      "Vì sẽ xóa sạch tập tin /etc/fstab của máy khách"
+    ],
+    "ans": 2,
+    "exp": "NFS v2/v3 stateless dùng magic cookie (major/minor device ID + inode); remount phía server có thể đổi cookie."
+  },
+  {
+    "id": "slide-91",
+    "origId": 91,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "016-NFS",
+    "q": "Trong cơ chế tự động gắn kết (automount / autofs) trên Linux, tập tin cấu hình chính ánh xạ điểm mount tới các tập tin map riêng biệt là gì?",
+    "opts": [
+      "/etc/auto.master",
+      "/etc/mount.d",
+      "/etc/exports",
+      "/etc/autofs.conf"
+    ],
+    "ans": 0,
+    "exp": "/etc/auto.master khai báo mount point và file map tương ứng (ví dụ: /misc /etc/auto.misc --timeout=300)."
+  },
+  {
+    "id": "slide-92",
+    "origId": 92,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "017-Email",
+    "q": "Trong 4 thành phần của hệ thống email, vai trò của MTA (Mail Transport Agent như sendmail, postfix, Exim) và cổng mặc định của SMTP là gì?",
+    "opts": [
+      "Cung cấp giao diện webmail; cổng 443",
+      "Lưu trữ thư vào hộp thư cá nhân; cổng 143",
+      "Đọc và soạn thư; cổng 110",
+      "Nhận thư từ UA và định tuyến tới đúng máy chủ đích; cổng 25"
+    ],
+    "ans": 3,
+    "exp": "MUA (đọc/soạn), MTA (định tuyến, SMTP/ESMTP cổng 25), DA (giao thư cục bộ), AA (IMAP 143/993, POP3 110/995), MSA (cổng 587/465).\nGhi nhớ các cổng email: SMTP = 25 (gửi/chuyển tiếp), MSA = 587/465, POP3 = 110 (995 SSL), IMAP = 143 (993 SSL)."
+  },
+  {
+    "id": "slide-93",
+    "origId": 93,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "017-Email",
+    "q": "Sự khác biệt giữa \"Envelope\" (phong bì) và \"Headers\" (tiêu đề From:/To:) trong một thông điệp email là gì?",
+    "opts": [
+      "Envelope chứa địa chỉ đích thực tế để giao thư và địa chỉ trả lại khi lỗi (bounce), tách biệt với các header From:/To:",
+      "Envelope chứa nội dung văn bản chính của thư",
+      "Headers chỉ dùng cho thư có đính kèm MIME",
+      "Envelope và Headers luôn bắt buộc giống hệt nhau"
+    ],
+    "ans": 0,
+    "exp": "Envelope được truyền riêng cho MSA/MTA để định tuyến và báo lỗi bounce, khác với header From:/To: hiển thị."
+  },
+  {
+    "id": "slide-94",
+    "origId": 94,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "017-Email",
+    "q": "Sau khi chỉnh sửa tập tin /etc/aliases để thêm bí danh hoặc danh sách gửi thư (mailing list), quản trị viên phải chạy lệnh nào để xây dựng lại cơ sở dữ liệu alias?",
+    "opts": [
+      "postmap -r",
+      "newaliases",
+      "sendmail -bp",
+      "mailq"
+    ],
+    "ans": 1,
+    "exp": "newaliases tái tạo database alias sau khi chỉnh sửa /etc/aliases."
+  },
+  {
+    "id": "slide-95",
+    "origId": 95,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "017-Email",
+    "q": "Cờ nào của lệnh sendmail dùng để hiển thị hàng đợi thư (tương đương lệnh mailq) và cờ nào dùng để chỉ kiểm tra xác minh địa chỉ mà không gửi thư?",
+    "opts": [
+      "-bv và -bd",
+      "-bd và -q30m",
+      "-bt và -bD",
+      "-bp và -bv"
+    ],
+    "ans": 3,
+    "exp": "-bd (daemon), -bD (foreground daemon), -bp (print queue = mailq), -bt (address test), -bv (verify address only)."
+  },
+  {
+    "id": "slide-96",
+    "origId": 96,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "017-Email",
+    "q": "Để tạo tập tin cấu hình /etc/sendmail.cf từ tập tin /etc/mail/sendmail.mc dễ đọc hơn, quản trị viên sử dụng công cụ tiền xử lý macro nào?",
+    "opts": [
+      "gcc",
+      "m4",
+      "make",
+      "awk"
+    ],
+    "ans": 1,
+    "exp": "Lệnh chuẩn: m4 /etc/mail/sendmail.mc > /etc/sendmail.cf. Hàng đợi thư nằm ở /var/spool/mqueue."
+  },
+  {
+    "id": "slide-97",
+    "origId": 97,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "018-DisasterRecovery",
+    "q": "Bước đầu tiên trong quá trình lập kế hoạch phục hồi sau thảm họa (disaster recovery planning) là gì?",
+    "opts": [
+      "Phân tích rủi ro (Risk analysis)",
+      "Ký hợp đồng sa thải nhân sự",
+      "Ngắt kết nối toàn bộ mạng Internet",
+      "Mua sắm ngay một trung tâm dữ liệu dự phòng ở thành phố khác"
+    ],
+    "ans": 0,
+    "exp": "Phân tích rủi ro (risk analysis) là bước đầu tiên để cân nhắc chi phí giảm thiểu so với thiệt hại kỳ vọng."
+  },
+  {
+    "id": "slide-98",
+    "origId": 98,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "018-DisasterRecovery",
+    "q": "Theo công thức ngân sách giảm thiểu rủi ro trong slide: (ExpCost(Disast) − ExpCost(MitigatedDisast)) × Prob(Disast). Một cơn lũ có xác suất 1/1,000,000 và thiệt hại ước tính 10 triệu USD (giảm xuống 0 nếu phòng tránh). Ngân sách hợp lý tối đa nên chi cho việc phòng tránh là bao nhiêu?",
+    "opts": [
+      "$10",
+      "$100,000",
+      "$10,000",
+      "$1,000"
+    ],
+    "ans": 0,
+    "exp": "10,000,000 × (1 / 1,000,000) = $10.\nÁp dụng công thức: (10,000,000 - 0) × (1 / 1,000,000) = 10 USD."
+  },
+  {
+    "id": "slide-99",
+    "origId": 99,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "018-DisasterRecovery",
+    "q": "Trong các biện pháp hạn chế thiệt hại (damage limitation) cho trung tâm dữ liệu, giải pháp nào phù hợp để phòng chống cháy mà ít gây hại cho thiết bị điện tử?",
+    "opts": [
+      "Mở toàn bộ cửa kính cho thông gió mạnh",
+      "Phun nước ngay lập tức khi có khói",
+      "Tắt hoàn toàn hệ thống báo khói",
+      "Dùng khí trơ (inert gases) hoặc hệ thống phun nước có độ trễ (delayed water systems)"
+    ],
+    "ans": 3,
+    "exp": "Inert gases và delayed water systems hạn chế làm hư hỏng linh kiện điện tử."
+  },
+  {
+    "id": "slide-100",
+    "origId": 100,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "018-DisasterRecovery",
+    "q": "Yếu tố pháp lý (legal obligations) nào sau đây thường cần lưu ý trong kế hoạch phục hồi sau thảm họa?",
+    "opts": [
+      "Các hợp đồng với khách hàng/nhà cung cấp quy định thời gian trễ tối đa (n ngày) và thứ tự dịch vụ phải khôi phục trước",
+      "Quy định về màu sơn tường văn phòng",
+      "Chính sách đặt tên máy in nội bộ",
+      "Luật giao thông đường bộ"
+    ],
+    "ans": 0,
+    "exp": "Hợp đồng thường xác định thời gian gián đoạn cho phép (n ngày) và sự phụ thuộc giữa các hạ tầng."
+  },
+  {
+    "id": "slide-101",
+    "origId": 101,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "019-Printing",
+    "q": "Trong thuật ngữ in ấn, thành phần nào tiếp nhận ngôn ngữ mô tả trang (PDL như PostScript, PDF) và tạo ra ảnh bitmap phù hợp với máy in?",
+    "opts": [
+      "Spooler",
+      "RIP (Raster Image Processor)",
+      "Filter",
+      "Printcap"
+    ],
+    "ans": 1,
+    "exp": "RIP nhận đầu vào PDL và sinh bitmap phù hợp cho thiết bị in."
+  },
+  {
+    "id": "slide-102",
+    "origId": 102,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "019-Printing",
+    "q": "Hệ thống in ấn chuẩn hiện đại trên các bản phân phối Linux ngày nay (do Apple duy trì) dựa trên giao thức IPP (HTTP-based) là gì?",
+    "opts": [
+      "LPRng",
+      "Ghostscript",
+      "LPD",
+      "CUPS (Common UNIX Printing System)"
+    ],
+    "ans": 3,
+    "exp": "CUPS thay thế LPD/LPRng, hỗ trợ SSL, IPP, load-balancing và giao diện web tại http://localhost:631/."
+  },
+  {
+    "id": "slide-103",
+    "origId": 103,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "019-Printing",
+    "q": "Giao diện quản trị web mặc định của dịch vụ in ấn CUPS chạy ở địa chỉ URL nào?",
+    "opts": [
+      "http://localhost:8080/",
+      "http://localhost:3306/",
+      "http://localhost:9100/",
+      "http://localhost:631/"
+    ],
+    "ans": 3,
+    "exp": "CUPS Web UI lắng nghe ở cổng 631 (http://localhost:631/ và /admin)."
+  },
+  {
+    "id": "slide-104",
+    "origId": 104,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "019-Printing",
+    "q": "Bộ ba lệnh dòng lệnh truyền thống để lần lượt gửi lệnh in, xem hàng đợi in và xóa một tác vụ in khỏi hàng đợi là gì?",
+    "opts": [
+      "lpadmin, lpc, enscript",
+      "print, queue, delprint",
+      "lpd, lpq, killprint",
+      "lpr, lpq, lprm"
+    ],
+    "ans": 3,
+    "exp": "lpr gửi job (vd: lpr -Pprinter -#2 file.ps), lpq xem hàng đợi, lprm xóa job.\nMẹo nhớ: lpr (request/gửi in), lpq (queue/xem hàng đợi), lprm (remove/xóa tác vụ in)."
+  },
+  {
+    "id": "slide-105",
+    "origId": 105,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "020-X-Platform",
+    "q": "Điểm khác biệt cơ bản về mô hình xác thực giữa giao thức CIFS/SMB và NFS truyền thống là gì?",
+    "opts": [
+      "CIFS không hỗ trợ quyền truy cập tập tin",
+      "CIFS dùng xác thực theo từng người dùng (per-user authentication), còn NFS truyền thống dựa vào IP/hostname máy khách và tin tưởng UID",
+      "NFS chỉ hoạt động trên hệ điều hành Windows",
+      "Cả hai đều không có bất kỳ cơ chế kiểm soát truy cập nào"
+    ],
+    "ans": 1,
+    "exp": "CIFS (dựa trên SMB) xác thực per-user; NFS truyền thống kiểm soát truy cập host qua /etc/exports."
+  },
+  {
+    "id": "slide-106",
+    "origId": 106,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "020-X-Platform",
+    "q": "Hai tiến trình nền (daemon) của dịch vụ Samba và tập tin cấu hình duy nhất của nó trên Linux lần lượt là gì?",
+    "opts": [
+      "cifsd, netbiosd và /etc/cifs.conf",
+      "sambad, winsd và /etc/smb.ini",
+      "winbindd, nfsd và /etc/exports",
+      "smbd, nmbd và /etc/samba/smb.conf"
+    ],
+    "ans": 3,
+    "exp": "smbd lo file/print/auth; nmbd lo NetBIOS name service/browsing; cấu hình tại /etc/samba/smb.conf."
+  },
+  {
+    "id": "slide-107",
+    "origId": 107,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "020-X-Platform",
+    "q": "Trong cấu hình chia sẻ của Samba (/etc/samba/smb.conf), quyền mặc định đối với tất cả các thư mục chia sẻ (shares) khi không khai báo thêm là gì?",
+    "opts": [
+      "Chỉ đọc (read-only)",
+      "Toàn quyền đọc/ghi (read/write)",
+      "Bị khóa hoàn toàn đối với mọi người dùng",
+      "Chỉ cho phép ghi, cấm đọc"
+    ],
+    "ans": 0,
+    "exp": "Mặc định mọi share trong smb.conf là read-only (muốn ghi phải đặt writable = yes hoặc read only = no)."
+  },
+  {
+    "id": "slide-108",
+    "origId": 108,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "020-X-Platform",
+    "q": "Lệnh nào trên Linux dùng để gắn kết (mount) một thư mục chia sẻ SMB/CIFS từ máy chủ Windows?",
+    "opts": [
+      "mount.cifs",
+      "smbmount -d",
+      "showmount -e",
+      "mount.nfs"
+    ],
+    "ans": 0,
+    "exp": "Ví dụ: mount.cifs -o username=name //SMB_server/share mount_dir."
+  },
+  {
+    "id": "slide-109",
+    "origId": 109,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "021-NIS",
+    "q": "Ưu điểm nổi bật của lệnh \"rsync\" so với \"rdist\" khi đồng bộ tập tin tới nhiều máy chủ là gì?",
+    "opts": [
+      "rsync không bảo toàn được quyền sở hữu tập tin",
+      "rsync chỉ truyền những phần thay đổi (deltas/changes) của tập tin nên tiết kiệm băng thông",
+      "rsync chỉ hoạt động qua giao thức HTTP",
+      "rsync chỉ hỗ trợ kéo (pull) chứ không hỗ trợ đẩy (push)"
+    ],
+    "ans": 1,
+    "exp": "rsync chỉ truyền phần thay đổi; rdist truyền cả tập tin khi phát hiện tập tin lỗi thời."
+  },
+  {
+    "id": "slide-110",
+    "origId": 110,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "021-NIS",
+    "q": "Tập tin nào quy định thứ tự nguồn tra cứu thông tin (ví dụ: files trước, nis hay dns sau) cho các hàm thư viện C như getpwuid, getpwnam?",
+    "opts": [
+      "/etc/nscd.conf",
+      "/etc/nsswitch.conf",
+      "/etc/netgroup",
+      "/etc/yp.conf"
+    ],
+    "ans": 1,
+    "exp": "/etc/nsswitch.conf điều khiển lookup order; nscd chịu trách nhiệm cache kết quả tra cứu."
+  },
+  {
+    "id": "slide-111",
+    "origId": 111,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "021-NIS",
+    "q": "Trong dịch vụ NIS (trước đây gọi là Sun Yellow Pages), tiến trình nào chạy trên tất cả các máy NIS (bao gồm client) để định vị máy chủ NIS, và lệnh nào dùng để đẩy thay đổi bản đồ (map) từ master sang slave?",
+    "opts": [
+      "domainname và yppasswd",
+      "ypbind và yppush",
+      "nscd và rsync",
+      "ypserv và ypinit"
+    ],
+    "ans": 1,
+    "exp": "ypbind chạy trên máy client/mọi máy NIS; ypserv chạy trên server; yppush đẩy map từ master sang các slave."
+  },
+  {
+    "id": "slide-112",
+    "origId": 112,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "021-NIS",
+    "q": "Trong định dạng mục tin (hostname, username, nisdomainname) của tập tin /etc/netgroup, ý nghĩa của dấu gạch ngang \"-\" và trường để trống lần lượt là gì?",
+    "opts": [
+      "Cả hai đều báo lỗi cú pháp",
+      "\"-\" là phủ định (không khớp); để trống là khớp tất cả (match everything)",
+      "\"-\" chỉ dùng cho tên miền DNS",
+      "\"-\" là khớp tất cả; để trống là phủ định"
+    ],
+    "ans": 1,
+    "exp": "Ví dụ (boulder,-,) khớp máy boulder, không khớp user nào (-), khớp mọi domain (để trống).\nCấu trúc bộ ba netgroup: (máy_trạm, người_dùng, tên_miền_NIS). Để trống = khớp mọi giá trị; dấu '-' = không khớp giá trị nào."
+  },
+  {
+    "id": "slide-113",
+    "origId": 113,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "022-Saltstack",
+    "q": "Trong SaltStack, sự khác biệt giữa \"Grains\" và \"Pillars\" là gì?",
+    "opts": [
+      "Grains được định nghĩa trên Master; Pillars do Minion tự thu thập",
+      "Grains là dữ liệu do Minion tự thu thập trên mỗi máy chủ; Pillars là dữ liệu được định nghĩa trên Master và gán cho các Minion",
+      "Grains chỉ viết bằng JSON; Pillars chỉ viết bằng XML",
+      "Grains không thể bị ghi đè bởi Pillars trong mọi trường hợp"
+    ],
+    "ans": 1,
+    "exp": "Grains do minion thu thập; Pillars được định nghĩa trên master và có thể ghi đè (overload) giá trị mặc định của grain."
+  },
+  {
+    "id": "slide-114",
+    "origId": 114,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "022-Saltstack",
+    "q": "Các tập tin trạng thái (State files / .sls) trong SaltStack được viết bằng ngôn ngữ nào và thường kết hợp với bộ máy khuôn mẫu (templating engine) nào?",
+    "opts": [
+      "XML và PHP",
+      "HTML và JavaScript",
+      "INI và Bash",
+      "YAML và Jinja"
+    ],
+    "ans": 3,
+    "exp": "SaltStack state files viết bằng YAML và render động với Jinja templating engine của Python."
+  },
+  {
+    "id": "slide-115",
+    "origId": 115,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "022-Saltstack",
+    "q": "Lệnh/hàm nào của SaltStack được dùng để áp dụng toàn bộ trạng thái cấu hình (highstate) cho các minion?",
+    "opts": [
+      "event.fire_master",
+      "state.highstate",
+      "pillar.sync",
+      "state.applyall"
+    ],
+    "ans": 1,
+    "exp": "state.highstate triển khai toàn bộ state đã gán cho minion."
+  },
+  {
+    "id": "slide-116",
+    "origId": 116,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "022-Saltstack",
+    "q": "Cơ chế \"Reactor\" trong SaltStack sử dụng giao diện truyền sự kiện nào trên Salt Master để tự động kích hoạt hành động khi có event tag khớp?",
+    "opts": [
+      "SMTP relay",
+      "FTP passive mode",
+      "ZeroMQ PUB interface",
+      "SNMP trap v1"
+    ],
+    "ans": 2,
+    "exp": "Reactor dựa trên ZeroMQ PUB interface trên Salt Master; cấu hình đặt tại /etc/salt/master.d/reactor.conf."
+  },
+  {
+    "id": "slide-117",
+    "origId": 117,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "023-Debugging",
+    "q": "Sự khác biệt giữa phương pháp chẩn đoán \"loại trừ\" (process of elimination) và \"tinh chỉnh dần\" (successive refinement) là gì?",
+    "opts": [
+      "Loại trừ chính là việc khởi động lại máy chủ liên tục",
+      "Cả hai đều chỉ áp dụng cho phần cứng, không dùng được cho phần mềm",
+      "Loại trừ thêm từng phần vào; Tinh chỉnh dần gỡ từng phần ra",
+      "Loại trừ gỡ bỏ từng phần cho đến khi lỗi biến mất; Tinh chỉnh dần thêm từng thành phần một và kiểm tra sau mỗi bước (như cách traceroute hoạt động)"
+    ],
+    "ans": 3,
+    "exp": "Process of elimination: bỏ dần từng phần; Successive refinement: thêm từng phần và verify từng bước."
+  },
+  {
+    "id": "slide-118",
+    "origId": 118,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "023-Debugging",
+    "q": "Trong thực tế quản trị hệ thống, nguyên nhân gốc rễ (root cause) của một sự cố mới phát sinh thường liên quan mật thiết nhất đến điều gì?",
+    "opts": [
+      "Thay đổi gần đây nhất (most recent change), thường do thiếu kiểm thử",
+      "Kích thước tập tin /var/log/lastlog",
+      "Tuổi thọ trung bình của cáp quang",
+      "Sự thay đổi của múi giờ quốc tế"
+    ],
+    "ans": 0,
+    "exp": "Slide 023-Debugging nhấn mạnh: lỗi thực sự thường liên quan tới thay đổi gần nhất; xóa log cũ hay reboot chỉ là workaround."
+  },
+  {
+    "id": "slide-119",
+    "origId": 119,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "023-Debugging",
+    "q": "Từ bài học sự cố gõ nhầm lệnh \"rm -rf ./.*\" trong /tmp (DataCAD Ltd), khuyến nghị thực hành an toàn trước khi dùng lệnh rm với ký tự đại diện (wildcard) là gì?",
+    "opts": [
+      "Luôn chạy lệnh rm với quyền root để an toàn hơn",
+      "Dùng lệnh echo với wildcard trước để xem chính xác danh sách tập tin/thư mục sẽ bị tác động",
+      "Thêm cờ -v sau cờ -f",
+      "Chuyển sang thư mục gốc / trước khi chạy"
+    ],
+    "ans": 1,
+    "exp": "Nếu nghi ngờ wildcard, hãy chạy echo trước để kiểm tra kết quả mở rộng tên."
+  },
+  {
+    "id": "slide-120",
+    "origId": 120,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "024-Ethics",
+    "q": "Phát biểu nào sau đây về Bộ quy tắc ứng xử của SAGE (System Administrators' Guild Code of Conduct) là ĐÚNG?",
+    "opts": [
+      "Là một bộ luật có tính cưỡng chế pháp lý và quy định rõ các hình phạt",
+      "Liệt kê chi tiết từng quy trình kỹ thuật và bao trùm mọi tình huống",
+      "Không phải là bộ luật cưỡng chế, không liệt kê quy trình hay hình phạt mà nêu các nguyên tắc đạo đức nghề nghiệp (6 nguyên tắc)",
+      "Chỉ áp dụng cho quản trị viên hệ thống Windows"
+    ],
+    "ans": 2,
+    "exp": "SAGE Code of Conduct KHÔNG phải luật cưỡng chế, KHÔNG phải danh mục quy trình hay hình phạt."
+  },
+  {
+    "id": "slide-121",
+    "origId": 121,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "024-Ethics",
+    "q": "Khi cơ quan thực thi pháp luật (law enforcement) liên hệ yêu cầu cung cấp dữ liệu hoặc phối hợp điều tra, điều ĐẦU TIÊN quản trị viên hệ thống bắt buộc phải làm là gì?",
+    "opts": [
+      "Tắt toàn bộ máy chủ ngay lập tức",
+      "Đăng thông báo công khai lên diễn đàn nội bộ",
+      "Gửi ngay toàn bộ bản sao lưu ổ cứng qua email",
+      "Xác minh danh tính của điều tra viên trước khi làm bất kỳ việc gì khác (tránh tấn công phi kỹ thuật / social engineering)"
+    ],
+    "ans": 3,
+    "exp": "Phải verify danh tính điều tra viên trước tiên và làm việc cùng quản lý/pháp chế, ghi chép lại mọi trao đổi."
+  },
+  {
+    "id": "slide-122",
+    "origId": 122,
+    "source": "slide",
+    "sourceFile": "bo_cau_hoi_on_thi_qtht_dap_an_do.docx",
+    "topic": "024-Ethics",
+    "q": "Hai lời nhắc nổi tiếng xuất hiện khi người dùng sử dụng lệnh sudo lần đầu trên hệ thống là gì?",
+    "opts": [
+      "\"Đổi mật khẩu hàng tháng\" và \"Tắt tường lửa\"",
+      "\"Tôn trọng quyền riêng tư của người khác\" (respect the privacy of others) và \"Suy nghĩ trước khi gõ\" (think before you type)",
+      "\"Sao lưu dữ liệu\" và \"Không tắt máy\"",
+      "\"Luôn dùng mật khẩu ngắn\" và \"Đăng nhập bằng root\""
+    ],
+    "ans": 1,
+    "exp": "Slide 024-Ethics trích dẫn lời nhắc của sudo: respect privacy of others & think before you type."
+  }
+];
+
+    const STORAGE_KEY = "ct179_quiz_state_v2";
+    const KEYS = ["A", "B", "C", "D"];
+
+    let state = {
+      mode: "practice",         // "practice" | "exam"
+      view: "single",           // "single" | "all"
+      sourceFilter: "all",      // "all" | "thi-thu" | "slide"
+      shuffled: false,
+      onlyWrongMode: false,
+      theme: "light",
+      order: [],                // array of question items (possibly shuffled / filtered for retry-wrong)
+      answers: {},              // { [id]: selectedIndex }
+      flags: {},                // { [id]: true }
+      submitted: false,
+      filterWrong: false,
+      currentIndex: 0,
+      secondsLeft: 90 * 60
+    };
+
+    let timerId = null;
+
+    function cloneAllQuestions() {
+      return RAW_QUESTIONS.map(item => ({
+        ...item,
+        opts: [...item.opts]
+      }));
+    }
+
+    function getVisibleQuestions() {
+      if (state.sourceFilter === "all") return state.order;
+      return state.order.filter(q => q.source === state.sourceFilter);
+    }
+
+    function defaultSecondsForCount(n) {
+      return Math.max(5 * 60, Math.round(n * 54 / 60) * 60);
+    }
+
+    function shuffleArray(arr) {
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function shuffleQuiz() {
+      const qs = cloneAllQuestions().map(item => {
+        if (item.opts.length <= 2) return item;
+        const pairs = item.opts.map((text, idx) => ({ text, isCorrect: idx === item.ans }));
+        shuffleArray(pairs);
+        return {
+          ...item,
+          opts: pairs.map(p => p.text),
+          ans: pairs.findIndex(p => p.isCorrect)
+        };
+      });
+      shuffleArray(qs);
+      state.order = qs;
+      state.shuffled = true;
+      state.onlyWrongMode = false;
+      state.answers = {};
+      state.flags = {};
+      state.submitted = false;
+      state.filterWrong = false;
+      state.currentIndex = 0;
+      state.secondsLeft = defaultSecondsForCount(getVisibleQuestions().length);
+      saveState();
+      render();
+    }
+
+    function resetQuiz(onlyWrong = false) {
+      const visible = getVisibleQuestions();
+      if (onlyWrong) {
+        const wrongQs = visible.filter(q => state.answers[q.id] !== q.ans);
+        if (!wrongQs.length) return;
+        state.order = wrongQs;
+        state.onlyWrongMode = true;
+        state.answers = {};
+        state.flags = {};
+      } else {
+        if (state.onlyWrongMode || state.sourceFilter === "all") {
+          state.order = cloneAllQuestions();
+          state.shuffled = false;
+          state.onlyWrongMode = false;
+          state.answers = {};
+          state.flags = {};
+        } else {
+          // Reset only questions in the active source filter
+          visible.forEach(q => {
+            delete state.answers[q.id];
+            delete state.flags[q.id];
+          });
+        }
+      }
+      state.submitted = false;
+      state.filterWrong = false;
+      state.currentIndex = 0;
+      state.secondsLeft = defaultSecondsForCount(getVisibleQuestions().length);
+      saveState();
+      render();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (_) {}
+    }
+
+    function loadState() {
+      const byId = new Map(RAW_QUESTIONS.map(q => [q.id, q]));
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.order) && parsed.order.length) {
+            const syncedOrder = parsed.order
+              .map(saved => {
+                const latest = byId.get(saved.id);
+                if (!latest) return null;
+                return {
+                  ...latest,
+                  opts: saved.opts || [...latest.opts],
+                  ans: typeof saved.ans === "number" ? saved.ans : latest.ans
+                };
+              })
+              .filter(Boolean);
+            if (syncedOrder.length) {
+              state = { ...state, ...parsed, order: syncedOrder };
+              return;
+            }
+          }
+        }
+      } catch (_) {}
+      state.order = cloneAllQuestions();
+      state.secondsLeft = defaultSecondsForCount(state.order.length);
+    }
+
+    function applyTheme() {
+      document.documentElement.setAttribute("data-theme", state.theme);
+    }
+
+    function formatTime(sec) {
+      const h = Math.floor(sec / 3600);
+      const m = String(Math.floor((sec % 3600) / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      return h > 0 ? `${h}:${m}:${s}` : `${m}:${s}`;
+    }
+
+    function syncTimer() {
+      const pill = document.getElementById("timerPill");
+      if (state.mode === "exam" && !state.submitted) {
+        pill.classList.remove("hidden");
+        pill.textContent = formatTime(state.secondsLeft);
+        pill.classList.toggle("low", state.secondsLeft <= 300);
+        if (!timerId) {
+          timerId = setInterval(() => {
+            if (state.mode !== "exam" || state.submitted) {
+              clearInterval(timerId);
+              timerId = null;
+              return;
+            }
+            state.secondsLeft = Math.max(0, state.secondsLeft - 1);
+            pill.textContent = formatTime(state.secondsLeft);
+            pill.classList.toggle("low", state.secondsLeft <= 300);
+            if (state.secondsLeft === 0) {
+              submitQuiz();
+            } else if (state.secondsLeft % 5 === 0) {
+              saveState();
+            }
+          }, 1000);
+        }
+      } else {
+        pill.classList.add("hidden");
+        if (timerId) {
+          clearInterval(timerId);
+          timerId = null;
+        }
+      }
+    }
+
+    function isRevealed(q) {
+      if (state.submitted) return true;
+      return state.mode === "practice" && state.answers[q.id] !== undefined;
+    }
+
+    function selectAnswer(qId, optIdx) {
+      if (state.submitted) return;
+      if (state.mode === "practice" && state.answers[qId] !== undefined) return;
+      state.answers[qId] = optIdx;
+      saveState();
+      render();
+    }
+
+    function toggleFlag(qId) {
+      if (state.flags[qId]) delete state.flags[qId];
+      else state.flags[qId] = true;
+      saveState();
+      render();
+    }
+
+    function submitQuiz() {
+      state.submitted = true;
+      closeMobileDrawer();
+      saveState();
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function formatSourceLabel(q) {
+      if (q.source === "thi-thu") {
+        return `${q.sourceFile} · Câu ${q.origId}`;
+      }
+      return `${q.sourceFile} · Câu ${q.origId}${q.topic ? ` (${q.topic})` : ""}`;
+    }
+
+    function createQuestionCard(q, idxInVisible, totalVisible, showFooterNav) {
+      const card = document.createElement("section");
+      card.className = "card";
+
+      const revealed = isRevealed(q);
+      const chosen = state.answers[q.id];
+      const flagged = !!state.flags[q.id];
+
+      const head = document.createElement("div");
+      head.className = "q-head";
+
+      const meta = document.createElement("div");
+      meta.className = "q-meta";
+
+      const numBadge = document.createElement("span");
+      numBadge.className = "q-num";
+      numBadge.textContent = `Câu ${idxInVisible + 1}/${totalVisible}`;
+      meta.appendChild(numBadge);
+
+      const srcBadge = document.createElement("span");
+      srcBadge.className = `source-badge ${q.source}`;
+      srcBadge.textContent = formatSourceLabel(q);
+      meta.appendChild(srcBadge);
+
+      const status = document.createElement("span");
+      status.className = "q-status";
+      if (revealed) {
+        if (chosen === q.ans) status.textContent = "Chính xác";
+        else if (chosen === undefined) status.textContent = "Chưa trả lời";
+        else status.textContent = "Chưa đúng";
+      } else {
+        status.textContent = chosen !== undefined ? `Đã chọn ${KEYS[chosen]}` : "Chưa trả lời";
+      }
+      meta.appendChild(status);
+
+      const flagBtn = document.createElement("button");
+      flagBtn.type = "button";
+      flagBtn.className = "flag-btn" + (flagged ? " flagged" : "");
+      flagBtn.textContent = flagged ? "Đã đặt cờ" : "Đặt cờ";
+      flagBtn.onclick = () => toggleFlag(q.id);
+
+      head.append(meta, flagBtn);
+      card.appendChild(head);
+
+      const prompt = document.createElement("p");
+      prompt.className = "q-prompt";
+      prompt.textContent = q.q;
+      card.appendChild(prompt);
+
+      if (q.code) {
+        const pre = document.createElement("pre");
+        pre.className = "q-code";
+        pre.textContent = q.code;
+        card.appendChild(pre);
+      }
+
+      const optsWrap = document.createElement("div");
+      optsWrap.className = "options";
+
+      q.opts.forEach((optText, optIdx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "opt";
+
+        if (revealed) {
+          btn.disabled = true;
+          if (optIdx === q.ans) btn.classList.add("correct");
+          else if (optIdx === chosen) btn.classList.add("wrong");
+        } else if (optIdx === chosen) {
+          btn.classList.add("selected");
+        }
+
+        const keySpan = document.createElement("span");
+        keySpan.className = "opt-key";
+        keySpan.textContent = KEYS[optIdx] || String(optIdx + 1);
+
+        const textSpan = document.createElement("span");
+        textSpan.className = "opt-text";
+        textSpan.textContent = optText;
+
+        btn.append(keySpan, textSpan);
+        btn.onclick = () => selectAnswer(q.id, optIdx);
+        optsWrap.appendChild(btn);
+      });
+
+      card.appendChild(optsWrap);
+
+      if (revealed && q.exp) {
+        const exp = document.createElement("div");
+        const isOk = chosen === q.ans;
+        exp.className = "explain " + (isOk ? "ok" : "bad");
+        const headerText = isOk ? "Giải thích (Chính xác):" : `Giải thích (Đáp án đúng: ${KEYS[q.ans]}):`;
+        const strong = document.createElement("strong");
+        strong.textContent = headerText;
+        exp.appendChild(strong);
+        exp.appendChild(document.createTextNode("\n" + q.exp));
+        card.appendChild(exp);
+      }
+
+      if (showFooterNav) {
+        const foot = document.createElement("div");
+        foot.className = "q-foot";
+
+        const prevBtn = document.createElement("button");
+        prevBtn.type = "button";
+        prevBtn.className = "btn";
+        prevBtn.textContent = "← Câu trước";
+        prevBtn.disabled = state.currentIndex === 0;
+        prevBtn.onclick = () => {
+          state.currentIndex--;
+          saveState();
+          render();
+        };
+
+        const clearBtn = document.createElement("button");
+        clearBtn.type = "button";
+        clearBtn.className = "btn";
+        clearBtn.textContent = "Bỏ chọn";
+        clearBtn.disabled = state.submitted || state.mode === "practice" || chosen === undefined;
+        clearBtn.onclick = () => {
+          delete state.answers[q.id];
+          saveState();
+          render();
+        };
+
+        const nextBtn = document.createElement("button");
+        nextBtn.type = "button";
+        nextBtn.className = "btn primary";
+        nextBtn.textContent = state.currentIndex >= totalVisible - 1 ? "Xong danh sách" : "Câu tiếp →";
+        nextBtn.disabled = state.currentIndex >= totalVisible - 1;
+        nextBtn.onclick = () => {
+          state.currentIndex++;
+          saveState();
+          render();
+        };
+
+        foot.append(prevBtn, clearBtn, nextBtn);
+        card.appendChild(foot);
+      }
+
+      return card;
+    }
+
+    function createNavButton(q, idx) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `nav-item src-${q.source}`;
+      btn.textContent = idx + 1;
+      btn.title = formatSourceLabel(q);
+
+      if (state.view === "single" && idx === state.currentIndex) btn.classList.add("current");
+      if (state.flags[q.id]) btn.classList.add("flagged");
+
+      const chosen = state.answers[q.id];
+      if (isRevealed(q)) {
+        if (chosen === q.ans) btn.classList.add("correct");
+        else if (chosen !== undefined || state.submitted) btn.classList.add("wrong");
+      } else if (chosen !== undefined) {
+        btn.classList.add("answered");
+      }
+
+      btn.onclick = () => {
+        state.filterWrong = false;
+        state.view = "single";
+        state.currentIndex = idx;
+        closeMobileDrawer();
+        saveState();
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      };
+      return btn;
+    }
+
+    function render() {
+      applyTheme();
+      syncTimer();
+
+      document.getElementById("modePractice").classList.toggle("active", state.mode === "practice");
+      document.getElementById("modeExam").classList.toggle("active", state.mode === "exam");
+      document.getElementById("viewSingle").classList.toggle("active", state.view === "single");
+      document.getElementById("viewAll").classList.toggle("active", state.view === "all");
+
+      function openMobileDrawer() {
+      document.getElementById("sidePanel").classList.add("open");
+      document.getElementById("sideBackdrop").classList.add("open");
+    }
+    function closeMobileDrawer() {
+      document.getElementById("sidePanel").classList.remove("open");
+      document.getElementById("sideBackdrop").classList.remove("open");
+    }
+
+    document.getElementById("mGrid").onclick = () => {
+      const panel = document.getElementById("sidePanel");
+      if (panel.classList.contains("open")) closeMobileDrawer();
+      else openMobileDrawer();
+    };
+    document.getElementById("btnCloseSide").onclick = closeMobileDrawer;
+    document.getElementById("sideBackdrop").onclick = closeMobileDrawer;
+    document.getElementById("mPrev").onclick = () => {
+      if (state.currentIndex > 0) {
+        state.currentIndex--;
+        saveState();
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    };
+    document.getElementById("mNext").onclick = () => {
+      const visible = getVisibleQuestions();
+      if (state.currentIndex < visible.length - 1) {
+        state.currentIndex++;
+        saveState();
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    };
+    document.getElementById("mSubmit").onclick = () => document.getElementById("btnSubmit").click();
+
+    document.querySelectorAll(".src-tab").forEach(tab => {
+        tab.classList.toggle("active", tab.dataset.src === state.sourceFilter);
+      });
+
+      const visible = getVisibleQuestions();
+      const total = visible.length;
+      if (state.currentIndex >= total) state.currentIndex = Math.max(0, total - 1);
+
+      let answeredCount = 0;
+      let correctCount = 0;
+      let flagTotal = 0;
+      visible.forEach(q => {
+        if (state.flags[q.id]) flagTotal++;
+        if (state.answers[q.id] !== undefined) {
+          answeredCount++;
+          if (state.answers[q.id] === q.ans) correctCount++;
+        }
+      });
+
+      const srcDesc = state.sourceFilter === "all"
+        ? `${total} câu từ Thi-Thu-CT179.docx & bo_cau_hoi_on_thi_qtht_dap_an_do.docx`
+        : state.sourceFilter === "thi-thu"
+          ? `${total} câu từ Thi-Thu-CT179.docx`
+          : `${total} câu từ bo_cau_hoi_on_thi_qtht_dap_an_do.docx`;
+      document.getElementById("subtitle").textContent = srcDesc + (state.onlyWrongMode ? " (làm lại câu sai)" : "");
+
+      document.getElementById("progressText").textContent = `Đã làm: ${answeredCount}/${total}`;
+      document.getElementById("progressFill").style.width = total ? `${(answeredCount / total) * 100}%` : "0%";
+
+      const showLiveScore = state.mode === "practice" || state.submitted;
+      document.getElementById("scoreLive").textContent = showLiveScore
+        ? `Đúng: ${correctCount}/${total}`
+        : `Chế độ thi thử`;
+
+      document.getElementById("flagCount").textContent = `${flagTotal} cờ`;
+
+      const submitBtn = document.getElementById("btnSubmit");
+      submitBtn.disabled = state.submitted || total === 0;
+      submitBtn.textContent = state.submitted ? "Đã nộp bài" : "Nộp bài & Chấm điểm";
+
+      const mPrev = document.getElementById("mPrev");
+      const mNext = document.getElementById("mNext");
+      const mGrid = document.getElementById("mGrid");
+      const mSubmit = document.getElementById("mSubmit");
+      const showSingleNav = state.view === "single" && !state.filterWrong;
+      mPrev.classList.toggle("hidden", !showSingleNav);
+      mNext.classList.toggle("hidden", !showSingleNav);
+      mPrev.disabled = state.currentIndex === 0;
+      mNext.disabled = state.currentIndex >= total - 1;
+      mGrid.textContent = `Bảng (${answeredCount}/${total})`;
+      mSubmit.disabled = state.submitted || total === 0;
+      mSubmit.textContent = state.submitted ? "Đã nộp" : "Nộp bài";
+
+      const banner = document.getElementById("resultBanner");
+      if (state.submitted) {
+        banner.classList.remove("hidden");
+        const scale10 = total ? ((correctCount / total) * 10).toFixed(2) : "0.00";
+        document.getElementById("resultScore").textContent = `${correctCount} / ${total} câu đúng (${scale10} điểm)`;
+        const wrongCount = total - correctCount;
+        document.getElementById("resultDetail").textContent =
+          wrongCount === 0
+            ? "Xuất sắc! Bạn đã trả lời đúng tất cả câu hỏi trong bộ đang chọn."
+            : `Còn ${wrongCount} câu chưa đúng hoặc bỏ trống.`;
+        const fwBtn = document.getElementById("btnFilterWrong");
+        fwBtn.textContent = state.filterWrong ? "Xem tất cả câu" : `Chỉ xem câu sai (${wrongCount})`;
+        fwBtn.disabled = wrongCount === 0;
+        document.getElementById("btnRetryWrong").disabled = wrongCount === 0;
+      } else {
+        banner.classList.add("hidden");
+      }
+
+      const area = document.getElementById("questionArea");
+      area.innerHTML = "";
+
+      if (total === 0) {
+        const empty = document.createElement("div");
+        empty.className = "card";
+        empty.textContent = "Không có câu hỏi nào trong bộ lọc hiện tại.";
+        area.appendChild(empty);
+      } else if (state.view === "single" && !state.filterWrong) {
+        const q = visible[state.currentIndex];
+        if (q) area.appendChild(createQuestionCard(q, state.currentIndex, total, true));
+      } else {
+        const list = state.filterWrong
+          ? visible.map((q, i) => ({ q, i })).filter(({ q }) => state.answers[q.id] !== q.ans)
+          : visible.map((q, i) => ({ q, i }));
+        list.forEach(({ q, i }) => {
+          area.appendChild(createQuestionCard(q, i, total, false));
+        });
+      }
+
+      const navScroll = document.getElementById("navScroll");
+      navScroll.innerHTML = "";
+
+      if (state.sourceFilter === "all" && !state.shuffled && !state.onlyWrongMode) {
+        const groups = [
+          { key: "thi-thu", label: "Thi-Thu-CT179.docx", dot: "thi-thu" },
+          { key: "slide", label: "bo_cau_hoi_on_thi_qtht_dap_an_do.docx", dot: "slide" }
+        ];
+        groups.forEach(g => {
+          const items = visible.map((q, idx) => ({ q, idx })).filter(x => x.q.source === g.key);
+          if (!items.length) return;
+          const lbl = document.createElement("div");
+          lbl.className = "nav-group-label";
+          lbl.innerHTML = `<span class="src-dot ${g.dot}"></span><span>${g.label} (${items.length})</span>`;
+          navScroll.appendChild(lbl);
+
+          const grid = document.createElement("div");
+          grid.className = "nav-grid";
+          items.forEach(({ q, idx }) => grid.appendChild(createNavButton(q, idx)));
+          navScroll.appendChild(grid);
+        });
+      } else {
+        const grid = document.createElement("div");
+        grid.className = "nav-grid";
+        visible.forEach((q, idx) => grid.appendChild(createNavButton(q, idx)));
+        navScroll.appendChild(grid);
+      }
+    }
+
+    function openMobileDrawer() {
+      document.getElementById("sidePanel").classList.add("open");
+      document.getElementById("sideBackdrop").classList.add("open");
+    }
+    function closeMobileDrawer() {
+      document.getElementById("sidePanel").classList.remove("open");
+      document.getElementById("sideBackdrop").classList.remove("open");
+    }
+
+    document.getElementById("mGrid").onclick = () => {
+      const panel = document.getElementById("sidePanel");
+      if (panel.classList.contains("open")) closeMobileDrawer();
+      else openMobileDrawer();
+    };
+    document.getElementById("btnCloseSide").onclick = closeMobileDrawer;
+    document.getElementById("sideBackdrop").onclick = closeMobileDrawer;
+    document.getElementById("mPrev").onclick = () => {
+      if (state.currentIndex > 0) {
+        state.currentIndex--;
+        saveState();
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    };
+    document.getElementById("mNext").onclick = () => {
+      const visible = getVisibleQuestions();
+      if (state.currentIndex < visible.length - 1) {
+        state.currentIndex++;
+        saveState();
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    };
+    document.getElementById("mSubmit").onclick = () => document.getElementById("btnSubmit").click();
+
+    document.querySelectorAll(".src-tab").forEach(tab => {
+      tab.onclick = () => {
+        if (state.sourceFilter === tab.dataset.src) return;
+        state.sourceFilter = tab.dataset.src;
+        state.currentIndex = 0;
+        state.filterWrong = false;
+        if (!state.submitted && state.mode === "exam") {
+          state.secondsLeft = defaultSecondsForCount(getVisibleQuestions().length);
+        }
+        saveState();
+        render();
+      };
+    });
+
+    document.getElementById("modePractice").onclick = () => {
+      state.mode = "practice";
+      saveState();
+      render();
+    };
+    document.getElementById("modeExam").onclick = () => {
+      state.mode = "exam";
+      saveState();
+      render();
+    };
+    document.getElementById("viewSingle").onclick = () => {
+      state.view = "single";
+      state.filterWrong = false;
+      saveState();
+      render();
+    };
+    document.getElementById("viewAll").onclick = () => {
+      state.view = "all";
+      saveState();
+      render();
+    };
+    document.getElementById("btnShuffle").onclick = () => {
+      if (Object.keys(state.answers).length > 0 && !confirm("Trộn đề sẽ làm mới bài làm hiện tại. Tiếp tục?")) return;
+      shuffleQuiz();
+    };
+    document.getElementById("btnTheme").onclick = () => {
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      saveState();
+      applyTheme();
+    };
+    document.getElementById("btnReset").onclick = () => {
+      if (Object.keys(state.answers).length > 0 && !confirm("Xóa đáp án hiện tại và làm lại?")) return;
+      resetQuiz(false);
+    };
+    document.getElementById("btnSubmit").onclick = () => {
+      const visible = getVisibleQuestions();
+      const unanswered = visible.filter(q => state.answers[q.id] === undefined).length;
+      if (unanswered > 0 && !confirm(`Còn ${unanswered} câu chưa trả lời. Bạn vẫn muốn nộp bài?`)) return;
+      submitQuiz();
+    };
+    document.getElementById("btnFilterWrong").onclick = () => {
+      state.filterWrong = !state.filterWrong;
+      if (state.filterWrong) state.view = "all";
+      saveState();
+      render();
+    };
+    document.getElementById("btnRetryWrong").onclick = () => resetQuiz(true);
+
+    document.addEventListener("keydown", (e) => {
+      if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
+      if (state.view !== "single" || state.filterWrong) return;
+      const visible = getVisibleQuestions();
+      const q = visible[state.currentIndex];
+      if (!q) return;
+
+      const keyMap = { "1": 0, "2": 1, "3": 2, "4": 3, "a": 0, "b": 1, "c": 2, "d": 3 };
+      const k = e.key.toLowerCase();
+      if (k in keyMap && keyMap[k] < q.opts.length) {
+        selectAnswer(q.id, keyMap[k]);
+      } else if (e.key === "ArrowRight" && state.currentIndex < visible.length - 1) {
+        state.currentIndex++;
+        saveState();
+        render();
+      } else if (e.key === "ArrowLeft" && state.currentIndex > 0) {
+        state.currentIndex--;
+        saveState();
+        render();
+      } else if (k === "f") {
+        toggleFlag(q.id);
+      }
+    });
+
+    loadState();
+    render();
+  </script>
+</body>
+</html>
